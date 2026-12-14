@@ -12,8 +12,8 @@ jobs:
   docs-parity:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Russian/English docs are in sync
@@ -22,8 +22,8 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install dependencies
@@ -34,6 +34,12 @@ jobs:
       - name: balance-viewer tests (logic, HTTP, real browser)
         working-directory: balance-viewer
         run: |
+          # pipefail: without it the step takes tee's exit code and failing tests pass.
+          set -o pipefail
           python -m unittest discover -p "test_*.py" -v 2>&1 | tee test.log
-          # A skipped browser test means "not checked", not "passed".
-          if grep -q "skipped" test.log; then echo "Browser tests were skipped"; exit 1; fi
+          # A skipped test means "not checked", not "passed". Match unittest's own
+          # summary line: test names may legitimately contain the word "skipped".
+          if grep -Eq "skipped=[0-9]+" test.log; then echo "Some tests were skipped"; exit 1; fi
+      - name: telegram-bot tests (translation layer)
+        working-directory: telegram-bot
+        run: python -m unittest discover -p "test_*.py" -v

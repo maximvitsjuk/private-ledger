@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_FS_LABEL}=="FIREFLY-BAK", TAG+="systemd", ENV{SYSTEMD_WANTS}="firefly-backup.service"

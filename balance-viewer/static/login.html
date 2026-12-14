@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru" __THEME_ATTRS__>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="__THEME_COLOR__">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Баланс">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/icon-192.png">
+<title>Вход</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+</script>
+<div class="box">
+  <div class="lang-switch"><a href="#" onclick="setLang('en');return false">EN</a> · <a href="#" onclick="setLang('ru');return false">RU</a></div>
+  <h1>🔒 Подтвердите личность</h1>
+  <form method="POST" action="/login" autocomplete="off" id="login-form">
+    <div class="err">__ERR__</div>
+    <div class="user-picker" id="user-picker">__USER_BUTTONS__</div>
+    <input type="hidden" name="name" id="login-name-field" value="">
+    <input type="text" inputmode="numeric" name="pin" placeholder="PIN" autofocus
+           pattern="[0-9]*" required>
+    <button type="submit">Войти</button>
+  </form>
+  <div class="qe-divider">или</div>
+  <button type="button" class="qe-open-btn" onclick="openQuickExpense()">💸 Быстро записать трату</button>
+</div>
+
+<div class="qe-overlay hidden" id="qe-overlay">
+  <div class="qe-sheet">
+    <div class="qe-title">Быстрая трата</div>
+    <input type="text" inputmode="decimal" class="qe-input" id="qe-amount" placeholder="Сумма">
+    <select id="qe-category"><option value="">Загрузка...</option></select>
+    <select id="qe-account"><option value="">Загрузка...</option></select>
+    <div class="err" id="qe-err"></div>
+    <div class="qe-actions">
+      <button type="button" class="qe-cancel" onclick="closeQuickExpense()">Отмена</button>
+      <button type="button" onclick="submitQuickExpense()">Записать</button>
+    </div>
+    <div class="qe-ok" id="qe-ok"></div>
+  </div>
+</div>
+
+<script>__SCRIPT__</script>
+</body>
+</html>

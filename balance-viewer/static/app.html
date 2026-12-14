@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ru" __THEME_ATTRS__ data-user="__USER__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="__THEME_COLOR__">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Баланс">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/icon-192.png">
+<title>Финансы</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+</script>
+<div class="top">
+  <div class="section-heading">
+    <span class="section-title" id="section-title">Счета</span>
+    <span class="section-date-range" id="period-range" style="display:none"></span>
+  </div>
+  <div class="top-right">
+    <!-- 2026-08-23, по прямой просьбе Макса: убрать надпись "Профиль" из
+         настроек и вместо неё показывать имя пользователя прямо тут, рядом
+         с шестерёнкой — вместо отдельного поля внутри модалки настроек.
+         Заполняется один раз при загрузке (см. "Инициализация" ниже) из
+         того же data-user, что раньше читал только openSettings(). -->
+    <span class="header-user" id="header-user"></span>
+    <button class="icon-btn icon-btn-sm" onclick="openSettings()" aria-label="Настройки" title="Настройки">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+    <!-- W, 2026-08-23, по прямой просьбе Макса: рядом с шестерёнкой — «?»,
+         открывает общий раздел помощи (см. #help-modal ниже). Заменяет собой
+         статичную подсказку про переименование/удаление, которая раньше
+         висела текстом на «Счетах» и устарела ещё в S (тап там больше ничего
+         не делает). -->
+    <button class="icon-btn icon-btn-sm" onclick="openHelp()" aria-label="Помощь" title="Помощь">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </button>
+    <button class="icon-btn icon-btn-sm" onclick="refreshCurrent()" aria-label="Обновить" title="Обновить">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 0 1 15.4-6.4M21 12a9 9 0 0 1-15.4 6.4"/>
+        <path d="M18 3v4h-4M6 21v-4h4"/>
+      </svg>
+    </button>
+    <a class="logout" href="/logout">Выйти</a>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" id="tab-accounts" onclick="switchTab('accounts')">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><rect x="14" y="13" width="4" height="3" rx="0.5"/>
+    </svg>
+  </button>
+  <button class="tab" id="tab-spending" onclick="switchTab('spending')">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4v16"/><path d="M8 20h8"/><path d="M4 7h16"/>
+      <path d="M4 7l-2.2 5a3.2 3.2 0 0 0 6.4 0z"/><path d="M20 7l-2.2 5a3.2 3.2 0 0 0 6.4 0z"/>
+      <circle cx="12" cy="4" r="1.3" fill="currentColor" stroke="none"/>
+    </svg>
+  </button>
+  <button class="tab" id="tab-tx" onclick="switchTab('tx')">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3h12v17l-2-1.3L14 20l-2-1.3L10 20l-2-1.3L6 20z"/><path d="M9 8h6M9 12h6M9 16h3"/>
+    </svg>
+  </button>
+  <button class="tab" id="tab-summary" onclick="switchTab('summary')">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>
+      <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>
+    </svg>
+  </button>
+  <button class="tab" id="tab-attention" onclick="switchTab('attention')">
+    <span class="tab-icon-wrap">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <path d="M12 9v4"/><path d="M12 17h.01"/>
+      </svg>
+      <span class="tab-badge" id="attention-badge" style="display:none">0</span>
+    </span>
+  </button>
+</div>
+
+<button class="fab" id="fab-add" onclick="openAddModal()" aria-label="Добавить запись" title="Добавить запись">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <path d="M12 5v14M5 12h14"/>
+  </svg>
+</button>
+
+<!-- Кнопка "показать все поля" — раньше жила только внутри #panel-accounts,
+     поэтому пропадала на любой другой вкладке и на подэкране группы счетов
+     (пункт M). toggleRevealAll() и так работает глобально (querySelectorAll
+     по всему документу) — переносим саму кнопку на уровень общей оболочки,
+     рядом с fab-add, чтобы она была видна всегда, как и он. -->
+<button class="fab-left" id="reveal-btn" onclick="toggleRevealAll()" aria-label="Показать все поля" title="Показать все поля">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </svg>
+</button>
+
+<div class="modal-overlay hidden" id="settings-modal">
+  <div class="modal-sheet">
+
+    <div id="settings-step-main">
+      <div class="modal-title">Настройки</div>
+      <div class="field-label">Оттенок</div>
+      <select id="theme-select" onchange="onThemeChange()">
+        <option value="mono">Монохром</option>
+        <option value="rose">Нежный розовый</option>
+        <option value="gold">Тёмное золото</option>
+        <option value="sea">Синий морской</option>
+        <option value="forest">Тёмный лесной</option>
+      </select>
+      <div class="field-label">Режим</div>
+      <select id="mode-select" onchange="onThemeChange()">
+        <option value="dark">Тёмный</option>
+        <option value="light">Светлый</option>
+      </select>
+      <div class="field-label">Язык</div>
+      <select id="lang-select" onchange="setLang(this.value)">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+      <!-- 2026-08-23, по прямой просьбе Макса: переименование/удаление счёта
+           — глобальные изменения (Firefly, для обоих пользователей), не
+           должны всплывать от тапа по карточке на «Счетах» — только через
+           осознанный заход сюда, кнопка → список счетов → выбор. -->
+      <div class="field-label">Счета</div>
+      <button class="field-btn" onclick="openAccountPicker('rename')">Переименовать счёт</button>
+      <button class="field-btn" onclick="openAccountPicker('delete')">Удалить счёт</button>
+      <!-- "Профиль" + имя пользователя убраны отсюда 2026-08-23 по прямой
+           просьбе Макса — имя теперь показывается в шапке рядом с ⚙
+           (#header-user), отдельное поле внутри модалки стало избыточным. -->
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="openChangePin()">Сменить PIN</button>
+        <button class="btn btn-cancel" onclick="closeSettings()">Закрыть</button>
+      </div>
+    </div>
+
+    <div id="settings-step-changepin" style="display:none">
+      <div class="modal-title">Смена PIN</div>
+      <div class="field-label">Текущий PIN</div>
+      <input type="text" class="pin-input" inputmode="numeric" pattern="[0-9]*"
+             id="cp-current" placeholder="Текущий PIN" autocomplete="off">
+      <div class="field-label">Новый PIN (от 4 цифр)</div>
+      <input type="text" class="pin-input" inputmode="numeric" pattern="[0-9]*"
+             id="cp-new" placeholder="Новый PIN" autocomplete="off">
+      <div class="field-label">Повторите новый PIN</div>
+      <input type="text" class="pin-input" inputmode="numeric" pattern="[0-9]*"
+             id="cp-new2" placeholder="Ещё раз" autocomplete="off">
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeChangePin()">Назад</button>
+        <button class="btn btn-save" onclick="submitChangePin()">Сохранить</button>
+      </div>
+      <div class="modal-err" id="cp-err"></div>
+      <div class="modal-ok" id="cp-ok"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Раздел помощи (W, 2026-08-23) ──────────────────────────────────────
+     Одна общая справка на всё приложение, не отдельная под каждую вкладку
+     — секции просто идут одна за другой в .modal-sheet (уже скроллится,
+     max-height: 85vh; overflow-y: auto, ничего нового не понадобилось).
+     openHelp() докручивает до секции ТЕКУЩЕЙ вкладки при открытии — та же
+     справка целиком доступна пролистыванием, просто открывается сразу на
+     нужном месте, а не всегда с самого начала. -->
+<div class="modal-overlay hidden" id="help-modal">
+  <div class="modal-sheet">
+    <div class="modal-title">Помощь</div>
+
+    <div class="help-section" id="help-section-accounts">
+      <div class="help-heading">Счета</div>
+      <div class="help-text">Зажмите карточку счёта (не тапайте) — на секунду покажется сумма, отпустите — снова скрыта.</div>
+      <div class="help-text">Счета иногда сгруппированы (например, всё в одном банке) — тап по карточке группы открывает список счетов внутри неё.</div>
+      <div class="help-text">⇅ вверху — порядок счетов: обычный / по имени / по сумме.</div>
+      <div class="help-text">Значок-воронка — какие счета показывать именно вам; у Макса и Ани этот выбор свой, не общий.</div>
+      <div class="help-text">+ — завести новый счёт.</div>
+      <div class="help-text">Переименовать или удалить счёт — через ⚙ Настройки, не тапом по карточке (это глобальное изменение, меняется у обоих). Удалить можно только счёт без операций и без баланса — то есть заведённый случайно.</div>
+    </div>
+
+    <div class="help-section" id="help-section-spending">
+      <div class="help-heading">Баланс</div>
+      <div class="help-text">Вверху — Доходы, Сальдо и Расходы за период; тап по «Доходам» или «Расходам» переключает, что показывает диаграмма.</div>
+      <div class="help-text">Период — строкой ниже: сегодня / неделя / месяц / прошлый / 3 мес. / год, а значок календаря — свой диапазон дат.</div>
+      <div class="help-text">Круг или столбцы — переключается своей иконкой над диаграммой.</div>
+      <div class="help-text">Тап по категории или источнику в списке — список операций именно по ней.</div>
+    </div>
+
+    <div class="help-section" id="help-section-tx">
+      <div class="help-heading">Операции</div>
+      <div class="help-text">Лента всех операций, последние сверху. Значок-воронка — фильтры: категория, сумма от/до, период от/до, откуда и куда.</div>
+      <div class="help-text">Поле поиска понимает синтаксис Firefly: например category:Продукты, date:2026-08-01..2026-08-31, amount:>50.</div>
+      <div class="help-text">Тап по операции раскрывает заметки и описание; у расходов и переводов там же — «Изменить»/«Удалить». У пополнений этих кнопок нет.</div>
+      <div class="help-text">«Изменить» спрашивает PIN, кроме двух случаев: запись вы только что сами добавили в этом же заходе, либо PIN уже вводился меньше часа назад. «Удалить» спрашивает PIN всегда.</div>
+    </div>
+
+    <div class="help-section" id="help-section-summary">
+      <div class="help-heading">Сводка</div>
+      <div class="help-text">Три карточки — Бюджеты, Подписки, Копилки; тап по любой открывает её отдельным экраном (о каждом — ниже).</div>
+    </div>
+
+    <div class="help-section" id="help-section-budgets">
+      <div class="help-heading">Бюджеты</div>
+      <div class="help-text">Лимиты бюджетов Firefly на текущий период: сколько заложено, сколько уже потрачено и сколько осталось.</div>
+    </div>
+
+    <div class="help-section" id="help-section-bills">
+      <div class="help-heading">Подписки</div>
+      <div class="help-text">Ближайшие списания по регулярным платежам (bills в Firefly) и годовая стоимость всех активных подписок — круг или столбцы тем же переключателем, что на «Балансе».</div>
+    </div>
+
+    <div class="help-section" id="help-section-piggy">
+      <div class="help-heading">Копилки</div>
+      <div class="help-text">Цели-копилки Firefly и прогресс по каждой. Зажмите карточку, чтобы увидеть суммы — как и везде в приложении.</div>
+    </div>
+
+    <div class="help-section" id="help-section-attention">
+      <div class="help-heading">Внимание</div>
+      <div class="help-text">Всё, что стоит заметить: расходы без категории, счета без сверки, подписки к оплате / пропущенные / без единого привязанного платежа, копилки сверх цели и состояние сверки Revolut.</div>
+      <div class="help-text">Тап по «Расходу без категории» сразу открывает выбор категории для него — не нужно искать эту же запись в «Операциях».</div>
+      <div class="help-text">Число на значке вкладки считает только то, что требует действия; «к сведению» его не раздувает.</div>
+      <div class="help-text">Кнопка «Сверка Revolut» вверху — загрузить выписку (csv или tsv) и сверить её со счётом: сначала показывается список на проверку, записывается только отмеченное, последнюю сверку можно отменить.</div>
+    </div>
+
+    <div class="help-section" id="help-section-general">
+      <div class="help-heading">Ещё пригодится</div>
+      <div class="help-text">⚙ рядом — тема оформления (своя у каждого), какие счета показывать себе, переименование/удаление счёта, смена своего PIN.</div>
+      <div class="help-text">+ (там, где есть) — быстрая запись расхода, дохода или перевода. Новую запись PIN не спрашивает.</div>
+      <div class="help-text">Правку PIN спрашивает, но не каждый раз: свою только что добавленную запись правит без него, и час после любого верного ввода PIN тоже не переспрашивает. Удаление спрашивает PIN всегда, без исключений.</div>
+      <div class="help-text">Записать трату можно и не входя — кнопка «Быстро записать трату» на экране входа. Сумма, категория, счёт; ничего, кроме записи расхода, оттуда сделать нельзя.</div>
+      <div class="help-text">Суммы везде по умолчанию скрыты точками — зажмите нужную карточку или строку, чтобы посмотреть.</div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeHelp()">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- Три типа записи (пункт P, 2026-08-21) — расход, доход, перевод. Один
+     общий модал вместо трёх, переключатель сверху — та же вёрстка, что у
+     переключателя периодов (.periods/.period), только всего с тремя пунктами
+     вместо шести. Поля показываются/прячутся по типу через addSetType(),
+     а не пересобираются — проще и меньше кода, чем отдельные модалки. -->
+<div class="modal-overlay hidden" id="add-modal">
+  <div class="modal-sheet">
+    <div class="modal-title" id="add-title">Новая запись</div>
+
+    <div id="add-step-form">
+      <div class="periods" id="add-type-switch">
+        <button class="period active" id="add-type-expense" onclick="addSetType('expense')">Расход</button>
+        <button class="period" id="add-type-income" onclick="addSetType('income')">Доход</button>
+        <button class="period" id="add-type-transfer" onclick="addSetType('transfer')">Перевод</button>
+      </div>
+
+      <div class="field-label" id="add-amount-label">Сумма</div>
+      <input type="text" inputmode="decimal" id="add-amount" placeholder="0.00">
+
+      <!-- Разновалютный перевод (2026-08-24, прямая просьба Макса): видно
+           только когда addType==='transfer' И валюты "Откуда"/"Куда"
+           различаются (см. updateTransferCurrencyUI()). add-amount выше в
+           этом случае означает "зачислится на Куда" (подпись меняется
+           динамически), это поле — "спишется с Откуда", в ЕГО валюте. -->
+      <div id="add-field-fx" style="display:none">
+        <div class="field-label" id="add-fx-label">Спишется со счёта</div>
+        <input type="text" inputmode="decimal" id="add-fx-amount" placeholder="0.00">
+      </div>
+
+      <div id="add-field-category">
+        <div class="field-label">Категория</div>
+        <select id="add-category"><option value="">Загрузка...</option></select>
+      </div>
+
+      <div id="add-field-source" style="display:none">
+        <div class="field-label">Источник дохода</div>
+        <input type="text" id="add-source" list="add-source-list" placeholder="Напр. Зарплата">
+        <datalist id="add-source-list"></datalist>
+      </div>
+
+      <div id="add-field-account">
+        <div class="field-label" id="add-account-label">Счёт списания</div>
+        <select id="add-account"><option value="">Загрузка...</option></select>
+      </div>
+
+      <div id="add-field-from" style="display:none">
+        <div class="field-label">Счёт списания</div>
+        <select id="add-from" onchange="onAddFromChange()"><option value="">Загрузка...</option></select>
+      </div>
+
+      <div id="add-field-to" style="display:none">
+        <div class="field-label">Счёт зачисления</div>
+        <select id="add-to" onchange="updateTransferCurrencyUI()"><option value="">Загрузка...</option></select>
+      </div>
+
+      <div class="field-label">Описание (необязательно)</div>
+      <input type="text" id="add-desc" placeholder="Напр. Продукты">
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeAddModal()">Отмена</button>
+        <button class="btn btn-save" onclick="goToConfirmStep()">Далее</button>
+      </div>
+      <div class="modal-err" id="add-err"></div>
+    </div>
+
+    <div id="add-step-confirm" style="display:none">
+      <div class="field-label">Проверьте перед сохранением</div>
+      <div class="modal-title" id="add-summary" style="margin-bottom:4px"></div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="backToForm()">Назад</button>
+        <button class="btn btn-save" onclick="submitAddTx()">Сохранить</button>
+      </div>
+      <div class="modal-err" id="add-pin-err"></div>
+      <div class="modal-ok" id="add-ok"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="edit-modal">
+  <div class="modal-sheet">
+    <div class="modal-title">Изменить запись</div>
+
+    <div id="edit-step-fields">
+      <div class="field-label" id="edit-tx-summary"></div>
+      <div id="edit-field-list"></div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeEditModal()">Закрыть</button>
+      </div>
+    </div>
+
+    <div id="edit-step-value" style="display:none">
+      <div class="field-label" id="edit-value-label"></div>
+      <div id="edit-value-container"></div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="editBackToFields()">Назад</button>
+        <button class="btn btn-save" onclick="goToEditConfirm()">Далее</button>
+      </div>
+      <div class="modal-err" id="edit-value-err"></div>
+    </div>
+
+    <div id="edit-step-confirm" style="display:none">
+      <div class="field-label">Проверьте перед сохранением</div>
+      <div class="modal-title" id="edit-summary" style="margin-bottom:4px"></div>
+      <div id="edit-pin-row">
+        <div class="field-label">Подтвердите PIN</div>
+        <input type="text" class="pin-input" inputmode="numeric" pattern="[0-9]*"
+               id="edit-pin" placeholder="PIN" autocomplete="off">
+      </div>
+      <div class="field-label" id="edit-nopin-hint" style="display:none">
+        Без PIN — запись создана в этой же сессии
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="editBackToValue()">Назад</button>
+        <button class="btn btn-save" onclick="submitEditTransaction()">Сохранить</button>
+      </div>
+      <div class="modal-err" id="edit-pin-err"></div>
+      <div class="modal-ok" id="edit-ok"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="delete-modal">
+  <div class="modal-sheet">
+    <div class="modal-title">Удалить запись</div>
+    <div class="field-label" id="delete-tx-summary"></div>
+    <div class="field-label">Подтвердите PIN</div>
+    <input type="text" class="pin-input" inputmode="numeric" pattern="[0-9]*"
+           id="delete-pin" placeholder="PIN" autocomplete="off">
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeDeleteModal()">Отмена</button>
+      <button class="btn btn-danger" onclick="submitDeleteTransaction()">Удалить</button>
+    </div>
+    <div class="modal-err" id="delete-pin-err"></div>
+    <div class="modal-ok" id="delete-ok"></div>
+  </div>
+</div>
+
+<!-- ── Счета: добавление, 2026-08-23 — без PIN, счёт без операций ничем не
+     рискует (тот же принцип, что создание расхода). ──────────────────── -->
+<div class="modal-overlay hidden" id="add-account-modal">
+  <div class="modal-sheet">
+    <div class="modal-title">Новый счёт</div>
+    <div class="field-label">Название</div>
+    <input type="text" id="add-account-name" placeholder="Название счёта" autocomplete="off">
+    <div class="field-label">Валюта</div>
+    <select id="add-account-currency"></select>
+    <div class="field-label">Начальный баланс</div>
+    <input type="text" inputmode="decimal" id="add-account-balance" placeholder="0" autocomplete="off">
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeAddAccountModal()">Отмена</button>
+      <button class="btn" onclick="submitAddAccount()">Добавить</button>
+    </div>
+    <div class="modal-err" id="add-account-err"></div>
+    <div class="modal-ok" id="add-account-ok"></div>
+  </div>
+</div>
+
+<!-- ── Счета: удаление счёта — ТОЛЬКО из «Настроек» (пункт «Удалить счёт» →
+     список → выбор), 2026-08-23, ОТКАЧЕНО от тапа по карточке. Макс: и
+     переименование, и удаление — глобальные изменения (Firefly, для обоих
+     пользователей), не должны всплывать от одного случайного тапа по
+     карточке на «Счетах» — оба вынесены в настройки. Переименование при
+     выборе счёта в своём пикере идёт СРАЗУ в rename-account-modal, минуя
+     этот экран (см. selectAccountFromPicker) — здесь остался только путь
+     удаления, кнопки «Переименовать» в этом меню больше нет. -->
+<div class="modal-overlay hidden" id="account-actions-modal">
+  <div class="modal-sheet">
+    <div class="modal-title" id="account-actions-title">Счёт</div>
+    <div class="modal-actions" style="flex-direction:column;gap:8px">
+      <button class="btn btn-danger" id="account-delete-btn" style="display:none" onclick="openDeleteAccountStep1()">Удалить</button>
+      <div class="field-label" id="account-delete-hint" style="margin:-4px 0 0">Проверка операций…</div>
+      <button class="btn btn-cancel" onclick="closeAccountActionsModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Счета: пикер для настроек — «Переименовать счёт» / «Удалить счёт»,
+     2026-08-23. Список счетов, тап по имени продолжает в нужный поток
+     (openRenameAccountModal напрямую для переименования, openAccountActions
+     для удаления — та же проверка пустоты счёта, что и раньше). ────────── -->
+<div class="modal-overlay hidden" id="account-picker-modal">
+  <div class="modal-sheet">
+    <div class="modal-title" id="account-picker-title">Выберите счёт</div>
+    <div id="account-picker-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeAccountPicker()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Счета: переименование — тот же PIN, что на правку/удаление операций
+     (прямая просьба Макса 2026-08-23). ─────────────────────────────────── -->
+<div class="modal-overlay hidden" id="rename-account-modal">
+  <div class="modal-sheet">
+    <div class="modal-title">Переименовать счёт</div>
+    <div class="field-label">Новое название</div>
+    <input type="text" id="rename-account-name" autocomplete="off">
+    <div id="rename-account-pin-row">
+      <div class="field-label">Подтвердите PIN</div>
+      <input type="text" class="pin-input" inputmode="numeric" pattern="[0-9]*"
+             id="rename-account-pin" placeholder="PIN" autocomplete="off">
+    </div>
+    <div class="field-label" id="rename-account-nopin-hint" style="display:none">
+      Без PIN — недавно подтверждён
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeRenameAccountModal()">Отмена</button>
+      <button class="btn" onclick="submitRenameAccount()">Сохранить</button>
+    </div>
+    <div class="modal-err" id="rename-account-err"></div>
+    <div class="modal-ok" id="rename-account-ok"></div>
+  </div>
+</div>
+
+<!-- ── Счета: удаление — ДВА шага подтверждения + PIN (решено с Максом
+     2026-08-23), и вдобавок сервер сам отдельно проверяет, что у счёта
+     ноль операций — независимо от того, что показано здесь. ──────────── -->
+<div class="modal-overlay hidden" id="delete-account-modal">
+  <div class="modal-sheet">
+    <div class="modal-title">Удалить счёт</div>
+    <div id="delete-account-step1">
+      <div class="field-label" id="delete-account-summary"></div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeDeleteAccountModal()">Отмена</button>
+        <button class="btn btn-danger" onclick="deleteAccountStep2()">Да, удалить</button>
+      </div>
+    </div>
+    <div id="delete-account-step2" style="display:none">
+      <div class="field-label">Это необратимо. Подтвердите PIN</div>
+      <input type="text" class="pin-input" inputmode="numeric" pattern="[0-9]*"
+             id="delete-account-pin" placeholder="PIN" autocomplete="off">
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeDeleteAccountModal()">Отмена</button>
+        <button class="btn btn-danger" onclick="submitDeleteAccount()">Удалить окончательно</button>
+      </div>
+    </div>
+    <div class="modal-err" id="delete-account-err"></div>
+    <div class="modal-ok" id="delete-account-ok"></div>
+  </div>
+</div>
+
+<!-- ── K-3, 2026-08-23: сверка с выпиской Revolut — кнопка сверху на
+     «Внимании» → выбор счёта (задаёт валюту) → выбор файла с телефона →
+     просмотр с чекбоксами → подтвердить отмеченное или отклонить всё.
+     Один modal-overlay, три шага внутри (тот же приём, что уже есть у
+     delete-account-modal с его step1/step2). ─────────────────────────── -->
+<div class="modal-overlay hidden" id="revolut-modal">
+  <div class="modal-sheet">
+    <div class="modal-title">Сверка с выпиской Revolut</div>
+
+    <div class="revolut-modal-body">
+      <div id="revolut-step-account">
+        <div class="field-label">Выберите счёт для сверки — он же задаёт валюту</div>
+        <div id="revolut-account-list"></div>
+      </div>
+
+      <div id="revolut-step-upload" style="display:none">
+        <div class="field-label" id="revolut-upload-account"></div>
+        <input type="file" id="revolut-file-input" accept=".csv,.tsv,text/csv,text/tab-separated-values">
+      </div>
+
+      <div id="revolut-step-review" style="display:none">
+        <div class="field-label" id="revolut-review-summary"></div>
+        <div id="revolut-review-rows"></div>
+      </div>
+    </div>
+
+    <div class="modal-actions" id="revolut-actions-account">
+      <button class="btn btn-cancel" onclick="closeRevolutModal()">Отмена</button>
+    </div>
+    <div class="modal-actions" id="revolut-actions-upload" style="display:none">
+      <button class="btn btn-cancel" onclick="closeRevolutModal()">Отмена</button>
+      <button class="btn" onclick="submitRevolutAnalyze()">Загрузить и проверить</button>
+    </div>
+    <div class="modal-actions" id="revolut-actions-review" style="display:none">
+      <button class="btn btn-cancel" onclick="submitRevolutDismiss()">Отклонить всё</button>
+      <button class="btn" onclick="submitRevolutConfirm()">Добавить отмеченное</button>
+    </div>
+
+    <div class="modal-err" id="revolut-err"></div>
+    <div class="modal-ok" id="revolut-ok"></div>
+  </div>
+</div>
+
+<!-- ── K-1.5/K-3: откат последней записанной сверки — тот же PIN-барьер,
+     что delete-modal (полное удаление операции), без исключения G: это
+     массовое удаление целого импортированного батча. ─────────────────── -->
+<div class="modal-overlay hidden" id="revolut-undo-modal">
+  <div class="modal-sheet">
+    <div class="modal-title">Отменить сверку Revolut</div>
+    <div class="field-label" id="revolut-undo-summary"></div>
+    <div class="field-label">Подтвердите PIN</div>
+    <input type="text" class="pin-input" inputmode="numeric" pattern="[0-9]*"
+           id="revolut-undo-pin" placeholder="PIN" autocomplete="off">
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeRevolutUndoModal()">Отмена</button>
+      <button class="btn btn-danger" onclick="submitRevolutUndo()">Отменить</button>
+    </div>
+    <div class="modal-err" id="revolut-undo-err"></div>
+    <div class="modal-ok" id="revolut-undo-ok"></div>
+  </div>
+</div>
+
+<!-- ── Подсказка для «Счёт без сверки» (2026-08-23, прямая просьба Макса:
+     "при нажатии на них должны давать чёткую рекомендацию что сделать") —
+     чисто информационная, одна кнопка, ничего не отправляет на сервер:
+     сама сверка недоступна через API Firefly (см. viewer-decisions.md),
+     единственное честное действие вьюера — сказать прямым текстом, что и
+     где сделать. ─────────────────────────────────────────────────────── -->
+<div class="modal-overlay hidden" id="reconcile-help-modal">
+  <div class="modal-sheet">
+    <div class="modal-title">Счёт без сверки</div>
+    <div class="field-label" id="reconcile-help-account" style="font-size:15px;color:var(--ink-1)"></div>
+    <div class="field-label" style="margin-top:10px">
+      Без сверки корректировка баланса по этому счёту не сработает — Firefly
+      не знает, что считать «до».
+    </div>
+    <div class="field-label">Что сделать:</div>
+    <div class="field-label" style="color:var(--ink-2)">
+      Откройте Firefly в браузере → этот счёт → «Reconcile» (сверить баланс)
+      → введите баланс по факту (с карты/приложения банка) → сохраните.
+      Сверка выполняется только в самом Firefly — этот вьюер её не делает.
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeReconcileHelp()">Понятно</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Область содержимого ─────────────────────────────────────────────
+     2026-08-26. Раньше прокручивалась страница целиком, и мобильный
+     браузер на это реагировал: сворачивал адресную строку (меняя высоту
+     окна под `position: fixed` панелью вкладок) и подрезал прокрутку при
+     переходе с длинной вкладки на короткую. Четыре отдельные жалобы Макса
+     за один день выросли из этого одного корня.
+
+     Теперь прокручивается только этот контейнер. Документ не прокручивается
+     никогда: у body высота ровно в экран и overflow: hidden. Сворачивать
+     адресной строке нечего, догонять fixed-элементам нечего.
+
+     Панели лежат ВНУТРИ, шапка и вкладки — снаружи (см. app.css, flex-
+     колонка с order). Модалки и плавающие кнопки остались снаружи и
+     position: fixed — overflow у предка их не обрезает, пока никто не
+     навесил на него transform/filter/will-change. Не навешивать. -->
+<div id="scroller">
+
+<!-- ── Вкладка: Счета ─────────────────────────────────────────────── -->
+<div id="panel-accounts">
+  <!-- W, 2026-08-23: часть про "тап — переименовать/удалить" убрана по
+       прямой просьбе Макса — устарела ещё в S (тап по карточке больше
+       ничего не делает, действия переехали в Настройки), да и вообще
+       подробности теперь в разделе помощи (значок «?» вверху), не тут
+       статичным текстом. Про зажатие — по-прежнему верно, оставлено, та
+       же формулировка, что и на подэкране группы счетов (M) ниже. -->
+  <div class="hint" style="margin:0 0 10px">Зажмите карточку, чтобы увидеть сумму</div>
+  <div class="tx-search-row">
+    <!-- Сортировка, 2026-08-23, по просьбе Макса — цикл по трём режимам,
+         тот же паттерн, что переключатель круг/столбцы на "Балансе"
+         (mode-toggle). По сумме сортирует через pc_balance (пересчёт в
+         основную валюту, тот же приём, что и везде в проекте для
+         разновалютных сумм) — иначе группу "Revolut" с EUR+USD+DKK
+         внутри было бы нечем сравнивать со счётом в одной валюте. -->
+    <!-- Y, 2026-08-23, по прямой просьбе Макса: "любые списки прежде всего
+         сортируются по имени" — дефолт сменён с "Обычный порядок" на "По
+         имени (А-Я)" (см. accountsSortMode ниже); статичный текст здесь
+         должен совпадать с этим дефолтом, иначе подпись разойдётся с
+         реальным режимом до первого переключения. -->
+    <button class="mode-toggle" id="acc-sort-toggle" onclick="cycleAccountsSort()" aria-label="Сортировка счетов">
+      <span class="mode-toggle-icon">⇅</span>
+      <span id="acc-sort-label">По имени (А-Я)</span>
+    </button>
+    <div style="flex:1"></div>
+    <button class="tx-filter-toggle" onclick="openAddAccountModal()" aria-label="Новый счёт">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="tx-filter-toggle" id="acc-filter-toggle" onclick="toggleAccountFilters()" aria-label="Какие счета показывать">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      <span class="tx-filter-dot" id="acc-filter-dot"></span>
+    </button>
+  </div>
+  <!-- Фильтр видимости счетов, 2026-08-23 — своя личность у каждого
+       (Макс/Аня видят/скрывают независимо, viewer-decisions.md), хранится
+       на сервере в viewer-prefs.json, не в браузере (та же причина, что и
+       у темы — иначе телефон и мак разойдутся). -->
+  <div class="tx-filter-panel" id="acc-filter-panel">
+    <div class="field-label">Показывать счета</div>
+    <div id="acc-filter-list"></div>
+    <button class="tx-filter-clear" onclick="showAllAccounts()">Показать все</button>
+  </div>
+  <div id="accounts-content"><div class="loading">Загрузка...</div></div>
+  <div class="updated" id="accounts-updated"></div>
+</div>
+
+<!-- ── Подэкран: группа счетов (пункт M) ──────────────────────────── -->
+<div id="panel-account-group" style="display:none">
+  <button class="back-link" onclick="switchTab('accounts')">← Счета</button>
+  <div class="hint">Зажмите карточку, чтобы увидеть сумму</div>
+  <div id="account-group-content"></div>
+</div>
+
+<!-- ── Вкладка: Баланс ────────────────────────────────────────────────
+     В TAB_NAMES заголовок — «Баланс», не «Расходы»: экран показывает и
+     доходы, и расходы, и сальдо между ними (flow-bar ниже), а «Расходы» —
+     лишь один из двух режимов внутри (setFlow). Комментарий назывался
+     «Расходы» до 2026-08-26 и расходился с тем, что видит пользователь.
+     Идентификаторы (panel-spending, loadSpending, /api/spending) оставлены
+     прежними намеренно: переименовывать их ради заголовка — правка без
+     пользы и с риском разъехаться с сервером. -->
+<div id="panel-spending" style="display:none">
+  <div class="flow-bar">
+    <button class="flow-cell" id="flow-income" onclick="setFlow('income')">
+      <div class="flow-label">Доходы</div>
+      <div class="flow-amount masked" id="income-total">—</div>
+    </button>
+    <div class="flow-saldo">
+      <div class="flow-saldo-label">Сальдо</div>
+      <div class="flow-saldo-amount masked" id="saldo-amount">—</div>
+    </div>
+    <button class="flow-cell active" id="flow-expense" onclick="setFlow('expense')">
+      <div class="flow-label">Расходы</div>
+      <div class="flow-amount masked" id="expense-total">—</div>
+    </button>
+  </div>
+  <div class="periods">
+    <button class="period" id="p-today" onclick="setPeriod(this,'today')">Сегодня</button>
+    <button class="period" id="p-week"  onclick="setPeriod(this,'week')">Неделя</button>
+    <button class="period active" id="p-month" onclick="setPeriod(this,'month')">Месяц</button>
+    <button class="period" id="p-prev"   onclick="setPeriod(this,'prev')">Прошлый</button>
+    <button class="period" id="p-q"      onclick="setPeriod(this,'q')">3 мес.</button>
+    <button class="period" id="p-year"   onclick="setPeriod(this,'year')">Год</button>
+    <button class="period" id="p-custom" onclick="toggleCustomPeriod()"
+            style="display:inline-flex;align-items:center;justify-content:center"
+            aria-label="Свой период" title="Свой период">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="16" rx="2"/>
+        <path d="M16 3v4M8 3v4M3 10h18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="custom-row" id="custom-row">
+    <input type="date" id="custom-start">
+    <span style="color:var(--ink-4);flex-shrink:0">—</span>
+    <input type="date" id="custom-end">
+    <button class="ok-btn" onclick="applyCustomPeriod()">OK</button>
+  </div>
+  <div class="chart-box">
+    <div class="chart-header">
+      <button class="mode-toggle" id="ctype-toggle-btn" onclick="cycleChartType()">
+        <span class="mode-toggle-icon" id="ctype-toggle-icon">◉</span>
+        <span id="ctype-toggle-label">Круговая</span>
+      </button>
+    </div>
+    <div id="chart-container"><div class="loading">Загрузка...</div></div>
+  </div>
+  <div class="legend" id="legend-container" style="margin-top:14px"></div>
+  <div class="updated" id="spending-updated"></div>
+</div>
+
+<!-- ── Вкладка: Операции ──────────────────────────────────────────── -->
+<div id="panel-tx" style="display:none">
+  <div class="tx-search-row">
+    <input type="search" class="search-input" id="tx-search" placeholder="Поиск по описанию или получателю..."
+           oninput="onTxSearchInput()" autocomplete="off">
+    <button class="tx-filter-toggle" id="tx-filter-toggle" onclick="toggleTxFilters()" aria-label="Фильтры">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      <span class="tx-filter-dot"></span>
+    </button>
+  </div>
+  <div class="tx-filter-panel" id="tx-filter-panel">
+    <div class="field-label">Категория</div>
+    <select id="tx-f-category" onchange="onTxFilterChange()">
+      <option value="">Любая</option>
+    </select>
+
+    <div class="field-label">Сумма, от / до</div>
+    <div class="tx-filter-row">
+      <input type="text" inputmode="decimal" id="tx-f-amount-min" placeholder="от" oninput="onTxFilterChange()">
+      <input type="text" inputmode="decimal" id="tx-f-amount-max" placeholder="до" oninput="onTxFilterChange()">
+    </div>
+
+    <div class="field-label">Период, от / до</div>
+    <div class="tx-filter-row">
+      <input type="date" id="tx-f-date-from" onchange="onTxFilterChange()">
+      <input type="date" id="tx-f-date-to" onchange="onTxFilterChange()">
+    </div>
+
+    <div class="field-label">Откуда</div>
+    <select id="tx-f-from" onchange="onTxFilterChange()">
+      <option value="">Любой счёт</option>
+    </select>
+
+    <div class="field-label">Куда</div>
+    <select id="tx-f-to" onchange="onTxFilterChange()">
+      <option value="">Любой счёт</option>
+    </select>
+
+    <button class="tx-filter-clear" id="tx-filter-clear-btn" onclick="clearTxFilters()">Сбросить фильтры</button>
+  </div>
+  <div id="tx-list"><div class="loading">Загрузка...</div></div>
+  <button class="show-more-btn" id="tx-more-btn" style="display:none" onclick="loadMoreTx()">Показать ещё</button>
+  <div class="updated" id="tx-updated"></div>
+</div>
+
+<!-- ── Вкладка: Сводка (хаб трёх виджетов) ────────────────────────── -->
+<div id="panel-summary" style="display:none">
+  <div class="sum-card" id="sum-budgets" onclick="openDetail('budgets')">
+    <div class="sum-top">
+      <div class="sum-name">Бюджеты</div>
+      <svg class="sum-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+    <div class="sum-line dim" id="sum-budgets-line">Загрузка...</div>
+  </div>
+
+  <div class="sum-card" id="sum-bills" onclick="openDetail('bills')">
+    <div class="sum-top">
+      <div class="sum-name">Подписки</div>
+      <svg class="sum-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+    <div class="sum-line dim" id="sum-bills-line">Загрузка...</div>
+  </div>
+
+  <div class="sum-card" id="sum-piggy" onclick="openDetail('piggy')">
+    <div class="sum-top">
+      <div class="sum-name">Копилки</div>
+      <svg class="sum-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+    <div class="sum-line dim" id="sum-piggy-line">Загрузка...</div>
+  </div>
+
+  <div class="updated" id="summary-updated"></div>
+</div>
+
+<!-- ── Подэкран: Бюджеты ──────────────────────────────────────────── -->
+<div id="panel-budgets" style="display:none">
+  <button class="back-link" onclick="switchTab('summary')">← Сводка</button>
+  <div id="budgets-list"><div class="loading">Загрузка...</div></div>
+  <div class="updated" id="budgets-updated"></div>
+</div>
+
+<!-- ── Подэкран: Копилки ──────────────────────────────────────────── -->
+<div id="panel-piggy" style="display:none">
+  <button class="back-link" onclick="switchTab('summary')">← Сводка</button>
+  <div class="hint">Зажмите карточку, чтобы увидеть суммы</div>
+  <div id="piggy-list"><div class="loading">Загрузка...</div></div>
+  <div class="updated" id="piggy-updated"></div>
+</div>
+
+<!-- ── Подэкран: Подписки ─────────────────────────────────────────── -->
+<div id="panel-bills" style="display:none">
+  <button class="back-link" onclick="switchTab('summary')">← Сводка</button>
+  <!-- Годовая стоимость (пункт I-3) — над списком ближайших списаний, не
+       вместо него: план прямо разделяет вопросы «когда спишут» (список,
+       уже был) и «сколько это стоит в год» (график, новое). -->
+  <div id="bills-annual" style="display:none">
+    <div id="bills-annual-top"></div>
+    <div class="chart-header">
+      <button class="mode-toggle" id="bills-ctype-toggle-btn" onclick="cycleBillsChartType()">
+        <span class="mode-toggle-icon" id="bills-ctype-toggle-icon">▬</span>
+        <span id="bills-ctype-toggle-label">Столбцы</span>
+      </button>
+    </div>
+    <div id="bills-annual-chart"></div>
+    <div class="tx-row-meta" id="bills-annual-note" style="display:none;margin-bottom:10px"></div>
+  </div>
+  <div id="bills-list"><div class="loading">Загрузка...</div></div>
+  <div class="updated" id="bills-updated"></div>
+</div>
+
+<!-- ── Вкладка: Внимание ───────────────────────────────────────────────
+     В v1 (пункт E) проверок было две; к 2026-08-26 их восемь — список
+     ведётся в get_attention() на сервере, здесь только контейнер. Шесть
+     «требует действия» (расход без категории, счёт без сверки, подписка
+     к оплате / пропущена / без платежей, сверка Revolut на проверку) и
+     две «к сведению» (копилка сверх цели, записанная сверка Revolut).
+     В бейдж-счётчик идут ТОЛЬКО «требует действия» — см. count там же.
+     Комментарий говорил «v1 — две проверки» до 2026-08-26. -->
+<!-- ── Вкладка: Внимание ─────────────────────────────────────────── -->
+<div id="panel-attention" style="display:none">
+  <!-- K-3, 2026-08-23, по прямой просьбе Макса: кнопка сверху запускает
+       сверку с выпиской Revolut. -->
+  <button class="btn" style="margin-bottom:12px" onclick="openRevolutModal()">Сверка Revolut</button>
+  <div id="attention-list"><div class="loading">Загрузка...</div></div>
+  <div class="updated" id="attention-updated"></div>
+</div>
+
+</div><!-- /#scroller -->
+
+<script>__SCRIPT__</script>
+</body>
+</html>

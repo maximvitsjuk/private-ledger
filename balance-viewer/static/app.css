@@ -1,0 +1,857 @@
+
+  :root {
+    /* mono / dark — тема по умолчанию (решено 2026-08-20, viewer-decisions.md) */
+    --bg: #111111;
+    --surface: #202020;
+    --surface-2: #191919;
+    --surface-3: #171717;
+    --bar: #161616;
+    --press: #292929;
+    --border: #303030;
+    --ink-1: #e0e0e0;
+    --ink-2: #cccccc;
+    --ink-3: #999999;
+    --ink-4: #898989;
+    --accent: #b2b2b2;
+    --accent-press: #9e9e9e;
+    --accent-bg: #282828;
+    --positive: #e0e0e0;
+    --negative: #e0e0e0;
+  }
+  /* 9 остальных комбинаций тема×режим (mono/dark — в :root выше, это дефолт).
+     Значения посчитаны в OKLCH и проверены на контраст — см. viewer-themes-plan.md. */
+  html[data-theme="rose"][data-mode="dark"] {
+    --bg: #180d12; --surface: #281c21; --surface-2: #21161a; --surface-3: #1f1418;
+    --bar: #1e1317; --press: #31252a; --border: #392c31;
+    --ink-1: #e6dee0; --ink-2: #d2cacc; --ink-3: #9f9799; --ink-4: #8e8789;
+    --accent: #ea94b6; --accent-press: #d481a2; --accent-bg: #352229;
+    --positive: #6ec991; --negative: #ff8981;
+  }
+  html[data-theme="rose"][data-mode="light"] {
+    --bg: #fbf5f7; --surface: #fffcfe; --surface-2: #fffafc; --surface-3: #f4eef0;
+    --bar: #f9f3f5; --press: #ece6e8; --border: #d8d2d4;
+    --ink-1: #2a2829; --ink-2: #494748; --ink-3: #656263; --ink-4: #757273;
+    --accent: #8c4061; --accent-press: #792f50; --accent-bg: #ede3e6;
+    --positive: #00713e; --negative: #a83634;
+  }
+  html[data-theme="gold"][data-mode="dark"] {
+    --bg: #151108; --surface: #242016; --surface-2: #1d1910; --surface-3: #1b170e;
+    --bar: #1a160d; --press: #2d291f; --border: #343026;
+    --ink-1: #e3e0da; --ink-2: #cfccc6; --ink-3: #9c9993; --ink-4: #8c8983;
+    --accent: #d8ab43; --accent-press: #c3972a; --accent-bg: #2f2717;
+    --positive: #6ec991; --negative: #ff8981;
+  }
+  html[data-theme="gold"][data-mode="light"] {
+    --bg: #f9f6f2; --surface: #fffdf9; --surface-2: #fefbf7; --surface-3: #f2f0eb;
+    --bar: #f6f4f0; --press: #eae8e3; --border: #d6d4d0;
+    --ink-1: #2a2927; --ink-2: #484746; --ink-3: #646361; --ink-4: #747371;
+    --accent: #7f5500; --accent-press: #6d4400; --accent-bg: #e9e6df;
+    --positive: #00713e; --negative: #a83634;
+  }
+  html[data-theme="sea"][data-mode="dark"] {
+    --bg: #061318; --surface: #152328; --surface-2: #0e1c21; --surface-3: #0c1a1f;
+    --bar: #0b191e; --press: #1d2c31; --border: #243339;
+    --ink-1: #d9e2e6; --ink-2: #c5ced2; --ink-3: #929b9e; --ink-4: #828b8e;
+    --accent: #59c1e7; --accent-press: #42acd2; --accent-bg: #132c35;
+    --positive: #6ec991; --negative: #ff8981;
+  }
+  html[data-theme="sea"][data-mode="light"] {
+    --bg: #f2f8fb; --surface: #f8ffff; --surface-2: #f7fdff; --surface-3: #ebf1f4;
+    --bar: #eff6f8; --press: #e3e9ec; --border: #cfd5d8;
+    --ink-1: #27292a; --ink-2: #464849; --ink-3: #616465; --ink-4: #717375;
+    --accent: #00698c; --accent-press: #00587a; --accent-bg: #dee8ec;
+    --positive: #00713e; --negative: #a83634;
+  }
+  html[data-theme="forest"][data-mode="dark"] {
+    --bg: #0b140c; --surface: #19231b; --surface-2: #131c15; --surface-3: #111a13;
+    --bar: #101912; --press: #222c24; --border: #29332b;
+    --ink-1: #dce2dd; --ink-2: #c8cec9; --ink-3: #959b96; --ink-4: #858b86;
+    --accent: #77c889; --accent-press: #63b376; --accent-bg: #1d2d20;
+    --positive: #6ec991; --negative: #ff8981;
+  }
+  html[data-theme="forest"][data-mode="light"] {
+    --bg: #f4f8f4; --surface: #fafffb; --surface-2: #f9fdf9; --surface-3: #edf1ee;
+    --bar: #f1f6f2; --press: #e5e9e5; --border: #d1d5d2;
+    --ink-1: #282928; --ink-2: #464847; --ink-3: #626462; --ink-4: #727472;
+    --accent: #197037; --accent-press: #005e26; --accent-bg: #e1e8e2;
+    --positive: #00713e; --negative: #a83634;
+  }
+  html[data-theme="mono"][data-mode="light"] {
+    --bg: #f7f7f7; --surface: #fdfdfd; --surface-2: #fcfcfc; --surface-3: #f0f0f0;
+    --bar: #f4f4f4; --press: #e8e8e8; --border: #d4d4d4;
+    --ink-1: #292929; --ink-2: #484848; --ink-3: #636363; --ink-4: #737373;
+    --accent: #5d5d5d; --accent-press: #4d4d4d; --accent-bg: #e6e6e6;
+    --positive: #292929; --negative: #292929;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-user-select: none; user-select: none;
+       -webkit-touch-callout: none; }
+  /* touch-action нужен и на html, и на body: у коротких вкладок («Сводка» —
+     три карточки, «Внимание» — иногда просто «Всё в порядке») body ниже
+     высоты экрана, и палец под ним попадает уже на html (корневой скроллер
+     вьюпорта), а не на body — там своё touch-action:auto по умолчанию,
+     если не продублировать правило. */
+  html {
+    touch-action: pan-y;
+    /* Соседняя панель во время свайпа стоит за краем экрана — без клипа
+       появлялась бы горизонтальная прокрутка. Именно `clip`, а не `hidden`:
+       `hidden` создаёт контейнер прокрутки и ломает `position: sticky`.
+       Sticky в этом файле сейчас нет (проверено), но правило переживёт его
+       появление. */
+    overflow-x: clip;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--ink-1);
+    max-width: 480px; margin: 0 auto;
+    /* ── Оболочка приложения вместо прокручиваемой страницы ──────────────
+       2026-08-26. Четыре жалобы Макса за один день — «панель вкладок
+       прыгает», «страница мигает при свайпе», «мигает при недосвайпе»,
+       «панель съезжает вниз и возвращается при нажатии на вкладку» — росли
+       из одного корня: прокручивалась ВСЯ страница, а мобильный браузер на
+       это отвечал своим. Сворачивал адресную строку, меняя высоту окна под
+       `position: fixed` панелью вкладок. Подрезал прокрутку при переходе с
+       длинной вкладки на короткую (замерено: 796 → 0 одним скачком), а
+       fixed-элементы на iOS перепозиционируются по итогам прокрутки, не
+       покадрово, и панель успевала отстать.
+
+       Заплатки чинили это по одной и не помогли до конца: `min-height:
+       100svh` (чтобы короткие вкладки не делали страницу прокручиваемой) и
+       `will-change: transform` на панели (чтобы она не отставала) — обе
+       сняты как лишние, их работу теперь делает сама схема.
+
+       Схема: высота body ровно в экран, `overflow: hidden`, содержимое —
+       flex-колонка. Прокручивается ТОЛЬКО #scroller. Документ не
+       прокручивается никогда: сворачивать адресной строке нечего, догонять
+       панели нечего, подрезать браузеру нечего.
+
+       Цена, о которой надо знать: в обычной вкладке браузера адресная
+       строка теперь не убирается никогда — экрана меньше на её высоту. С
+       иконки на домашнем экране (а так это и открывают, см. README) её нет
+       вовсе, поэтому на практике потери нет.
+
+       `100vh` строкой выше — запасной вариант для браузеров без svh (Safari
+       до 15.4, Chrome до 108). Порядок важен, не менять местами. */
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    /* Раньше touch-action: pan-y стоял точечно на .card/.tx-row/.sum-card и
+       т.п. — между ними (график, flow-bar, отступы, короткие экраны без
+       скролла) действовало touch-action: auto, и браузер иногда перехватывал
+       горизонтальный жест там как попытку скролла ещё до срабатывания
+       bindSwipe. На body — единое правило на всю страницу: вертикальный
+       скролл остаётся нативным везде, горизонтальный жест нигде не
+       перехватывается браузером и всегда доходит до JS. */
+    touch-action: pan-y;
+    /* Позиционированный предок: во время свайпа соседняя панель
+       выставляется абсолютом по замеру текущей, и offsetTop/offsetLeft
+       должны считаться от того же начала координат, что и `top`/`left`.
+       Фиксированные элементы (нижние вкладки, FAB, модалки) этим не
+       затронуты — трансформов на body нет. */
+    position: relative;
+  }
+  /* ── Три полосы оболочки: шапка / прокручиваемое содержимое / вкладки ──
+     Порядок задаётся через `order`, а не порядком в разметке: панели лежат
+     в app.html после модалок, и физически переносить блоки ради вёрстки
+     означало бы большой диф на ровном месте. Модалки и плавающие кнопки
+     сюда не попадают — они position: fixed и из потока выпадают.
+
+     Побочное следствие, замеченное сознательно: шапка больше не уезжает
+     вверх при прокрутке — она снаружи прокручиваемой области. Заголовок
+     вкладки и ⚙/? теперь всегда на виду, как и панель вкладок снизу. */
+  .top { order: 1; flex: 0 0 auto; }
+  #scroller {
+    order: 2;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: clip;
+    padding: 0 16px 16px;
+    /* Тот же смысл, что было на body: вертикальный скролл нативный,
+       горизонтальный жест не перехватывается браузером и доходит до JS. */
+    touch-action: pan-y;
+    /* Инерция прокрутки внутри контейнера на старых iOS. Современным Safari
+       не нужно, вреда не делает. */
+    -webkit-overflow-scrolling: touch;
+    /* Прокрутка списка не должна утягивать за собой страницу-подложку и
+       не должна включать «потянуть, чтобы обновить». */
+    overscroll-behavior: contain;
+  }
+  /* шапка */
+  .top { display: flex; justify-content: space-between; align-items: center;
+         margin-bottom: 18px; padding: 16px 16px 0; }
+  .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .logout { font-size: 13px; color: var(--ink-4); text-decoration: none; padding: 4px 0; }
+  .section-title { font-size: 20px; font-weight: 600; color: var(--accent); }
+  /* 2026-08-21: подпись диапазона дат переехала сюда, рядом с заголовком
+     вкладки (была отдельной строкой под кнопками периода на «Балансе») —
+     формат строки (formatPeriodRange) не менялся, только место. Видна
+     только на вкладке «Баланс» — скрывается/показывается в switchTab(). */
+  .section-heading { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .section-date-range {
+    font-size: 12px; color: var(--ink-4); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  /* вкладки */
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    /* 2026-08-26: было `position: fixed; bottom: 0`. Теперь панель — третья
+       полоса flex-колонки body и просто лежит внизу неподвижной оболочки.
+       Ей больше нечего «догонять»: страница не прокручивается, высота окна
+       под ней не меняется. Отступ снизу с env(safe-area-inset-bottom)
+       остался — панель по-прежнему у самого низа экрана. */
+    order: 3; flex: 0 0 auto;
+    box-sizing: border-box;
+    padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
+    background: var(--bar); border-top: 1px solid var(--border);
+    /* 2026-08-26, жалоба Макса: «когда свайпаю на операции, нижняя панель на
+       миллисекунду пропадает». Замерено: пропадала на ~380 мс.
+
+       У .tabs не было z-index вовсе. Во время свайпа обе панели —
+       уезжающая (`transform` + `will-change` из .panel-swiping) и
+       приезжающая (`position: fixed` + `z-index: 1`) — создают контекст
+       наложения и рисуются в том же слое, что и позиционированные
+       элементы. Внутри слоя порядок решает DOM: .tabs объявлены в разметке
+       ВЫШЕ панелей, значит панель рисуется поверх и закрывает их собой.
+       Видно это было только на длинных вкладках («Операции»): короткая
+       «Сводка» просто не достаёт по высоте до нижней панели.
+
+       30 — между .panel-incoming (1) и FAB-кнопками (40): панель вкладок
+       всегда над содержимым, но под плавающими кнопками и модалками (50),
+       как и было задумано. */
+    z-index: 30;
+    /* 2026-08-26, жалоба Макса: «нажал Сводку с Операций — панель вкладок
+       слегка смещается вниз и через долю секунды возвращается».
+
+       Причина не в самой панели. Замер: на «Операциях», прокрученных вниз,
+       scrollY = 796; клик по «Сводке» делает документ втрое короче, и
+       браузер САМ прижимает прокрутку к новому максимуму — 796 → 0 одним
+       скачком. На iOS `position: fixed` перепозиционируется композитором
+       не мгновенно, а по итогам прокрутки: при таком рывке панель успевает
+       отстать и потом догоняет. Это и видно как «съехала и вернулась».
+
+       Сбросить прокрутку самим здесь бесполезно — браузер уже сбросил её
+       в 0 до нас, скачок не от нас зависит. Поэтому лечим не причину
+       скачка, а отставание: собственный слой композитора у панели снимает
+       ленивое перепозиционирование, панель едет вместе с прокруткой.
+
+       Проверить это можно ТОЛЬКО на телефоне: в десктопном Chromium панель
+       не дёргается и до правки (замерено — top неизменно 761, высота 83),
+       потому что там нет ни сворачивающейся адресной строки, ни ленивого
+       композитинга fixed-элементов.
+
+       Правка НЕ ПОМОГЛА — проверено Максом на телефоне 2026-08-26, панель
+       продолжала съезжать. Значит дело было не в ленивом композитинге.
+       `will-change: transform` снят как бесполезный (а он ещё и держал
+       лишний слой в памяти). Настоящее лечение оказалось структурным —
+       см. комментарий у `body` выше: страница целиком больше не
+       прокручивается, и подрезать браузеру нечего.
+
+       Оставлено здесь как запись о тупике: гипотеза была правдоподобной,
+       но неверной, и повторять её не нужно. */
+  }
+  .tab {
+    flex: 1; min-width: 50px; padding: 15px 2px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface); border: none; border-radius: 14px; color: var(--ink-4); cursor: pointer;
+  }
+  .tab.active { background: var(--accent-bg); color: var(--accent); }
+  .tab-icon { width: 24px; height: 24px; flex-shrink: 0; }
+  .tab-icon-wrap { position: relative; display: inline-flex; }
+  .tab-badge {
+    position: absolute; top: -6px; right: -9px; min-width: 16px; height: 16px; padding: 0 4px;
+    border-radius: 8px; background: var(--negative); color: #fff; font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; line-height: 1;
+  }
+  /* внимание (пункт E) */
+  .attn-row {
+    background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+    display: flex; gap: 10px; align-items: center;
+  }
+  .attn-row-tap { cursor: pointer; touch-action: pan-y; }
+  .attn-row-tap:active { background: var(--press); }
+  .attn-icon { flex-shrink: 0; width: 20px; height: 20px; color: var(--negative); align-self: flex-start; margin-top: 1px; }
+  .attn-icon-info { color: var(--positive); }
+  .attn-body { flex: 1; min-width: 0; }
+  .attn-title { font-size: 14px; color: var(--ink-1); font-weight: 600; margin-bottom: 2px; }
+  .attn-detail { font-size: 13px; color: var(--ink-3); }
+  .attn-arrow { flex-shrink: 0; color: var(--ink-4); font-size: 18px; }
+  .attn-empty {
+    text-align: center; padding: 40px 20px; color: var(--ink-4); font-size: 14px;
+  }
+  .attn-empty .attn-empty-icon { font-size: 32px; display: block; margin-bottom: 10px; }
+  /* сводка: три виджета на одном экране */
+  .sum-card {
+    background: var(--surface); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px;
+    cursor: pointer; touch-action: pan-y;
+  }
+  .sum-card:active { background: var(--press); }
+  .sum-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .sum-name { font-size: 16px; color: var(--ink-2); }
+  .sum-chev { color: var(--ink-4); flex-shrink: 0; }
+  .sum-line { margin-top: 8px; font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+  .sum-line.warn { color: var(--negative); }
+  .sum-line.dim  { color: var(--ink-4); }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px; background: none; border: none;
+    color: var(--accent); font-size: 14px; padding: 8px 0 12px; cursor: pointer;
+  }
+  /* счета */
+  .hint { font-size: 12px; color: var(--ink-4); margin-bottom: 14px; }
+  .card {
+    background: var(--surface); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; touch-action: pan-y;
+  }
+  .card:active { background: var(--press); }
+  .card-name  { font-size: 16px; color: var(--ink-2); }
+  .card-bal   { font-size: 18px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .card-bal.neg { color: var(--negative); font-weight: 700; }
+  .card-bal.masked { color: var(--ink-4); letter-spacing: 2px; }
+  /* группы счетов (пункт M) — виджет на «Счетах» и подэкран группы */
+  .card-right { display: flex; align-items: center; gap: 8px; }
+  .group-arrow { font-size: 12px; color: var(--ink-4); flex-shrink: 0; }
+  .group-person-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 4px 6px; font-size: 13px; font-weight: 700; color: var(--ink-2);
+    cursor: pointer; touch-action: pan-y;
+  }
+  /* Обёртка "Итого" на "Счетах" — раньше каждая валюта была отдельной
+     карточкой accent-bg (стопкой из N одинаковых на вид блоков при 2-3
+     валютах); по просьбе Макса 2026-08-23 объединены в один блок с общим
+     заголовком "Итого" и валютами строками внутри — сам подсчёт и
+     hold-to-reveal не изменились, поменялась только разметка/CSS. */
+  .totals-group {
+    background: var(--accent-bg); border-radius: 14px; padding: 14px 18px 4px; margin: 4px 0 10px;
+  }
+  .totals-group-header {
+    font-size: 12px; font-weight: 700; color: var(--ink-4);
+    text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;
+  }
+  .totals-group-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; cursor: pointer; touch-action: pan-y;
+  }
+  .totals-group-row + .totals-group-row { border-top: 1px solid var(--border); }
+  .total-label  { font-size: 14px; color: var(--ink-3); }
+  .total-amount { font-size: 24px; font-weight: 700; color: var(--ink-1); font-variant-numeric: tabular-nums; }
+  /* Список чекбоксов фильтра видимости счетов (2026-08-23) — раньше был
+     собран инлайн-стилями прямо в JS (голый label + системный чекбокс),
+     Макс справедливо назвал это "ужасно"; переехало в нормальный класс,
+     тот же язык разметки, что .totals-group-row (разделитель между
+     строками, не отдельная карточка на каждую). */
+  .acc-filter-row {
+    display: flex; align-items: center; gap: 12px; padding: 11px 2px;
+    font-size: 14px; color: var(--ink-2); cursor: pointer;
+  }
+  .acc-filter-row + .acc-filter-row { border-top: 1px solid var(--border); }
+  .acc-filter-row input[type=checkbox] {
+    width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--accent);
+  }
+  .acc-filter-row span { overflow-wrap: anywhere; }
+  .total-amount.masked { color: var(--ink-4); letter-spacing: 2px; }
+  /* расходы/доходы — переключатель */
+  .flow-bar {
+    display: flex; align-items: stretch; background: var(--surface); border-radius: 14px;
+    margin-bottom: 8px; overflow: hidden;
+  }
+  .flow-cell {
+    flex: 1; background: none; border: none; padding: 14px 8px; text-align: center;
+    cursor: pointer; color: var(--ink-4);
+  }
+  /* 2026-08-21: раньше .flow-cell.active красили в тот же цвет, что и сам
+     .flow-bar (accent-bg на accent-bg) — подсветка была настоящей, но
+     невидимой ни в одной из тем. Теперь бар — нейтральный surface, активная
+     ячейка — единственная с accent-bg, плюс цвет самой суммы тоже меняется
+     (раньше .flow-amount был всегда --ink-1 независимо от активности). */
+  .flow-cell.active { background: var(--accent-bg); color: var(--accent); }
+  .flow-label { font-size: 12px; margin-bottom: 3px; }
+  .flow-amount {
+    font-size: 19px; font-weight: 700; color: var(--ink-1);
+    font-variant-numeric: tabular-nums; letter-spacing: -0.3px;
+  }
+  .flow-cell:not(.active) .flow-amount { color: var(--ink-3); }
+  .flow-cell.active .flow-amount { color: var(--accent); }
+  /* Маскирование (пункт O-3, Баланс) — три класса в селекторе, чтобы
+     перевесить два правила выше (та же удельная специфичность у CSS,
+     побеждает порядок объявления, а тут неважно, .active или нет). */
+  .flow-cell .flow-amount.masked { color: var(--ink-4); letter-spacing: 2px; }
+  .flow-saldo {
+    flex: 0 0 auto; min-width: 64px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 0 8px;
+    border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+  }
+  .flow-saldo-label { font-size: 10px; color: var(--ink-4); margin-bottom: 3px; }
+  .flow-saldo-amount { font-size: 13px; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .flow-saldo-amount.pos { color: var(--positive); }
+  .flow-saldo-amount.neg { color: var(--negative); }
+  .flow-saldo-amount.masked { color: var(--ink-4); letter-spacing: 2px; }
+  /* расходы — итого */
+  .total-bar {
+    background: var(--accent-bg); border-radius: 14px; padding: 14px 18px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .total-bar-label { font-size: 12px; color: var(--ink-4); margin-bottom: 3px; }
+  .total-bar-amount {
+    font-size: 26px; font-weight: 700; color: var(--accent);
+    font-variant-numeric: tabular-nums; letter-spacing: -0.5px;
+  }
+  /* Единая кнопка-переключатель (было — для валюты и типа графика; после
+     второго решения Макса 2026-08-21 переключатель валюты убран целиком,
+     класс остался только для типа графика) — одна кнопка с иконкой+подписью
+     текущего состояния, тап переключает на другое. */
+  .mode-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; font-size: 13px; background: var(--accent-bg); border: none;
+    border-radius: 10px; color: var(--accent); cursor: pointer;
+  }
+  .mode-toggle-icon { font-size: 13px; line-height: 1; }
+  /* кастомный период */
+  .custom-row {
+    display: none; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .custom-row input[type=date] {
+    flex: 1; min-width: 120px; padding: 7px 10px; font-size: 13px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; color: var(--ink-2);
+  }
+  .custom-row .ok-btn {
+    padding: 7px 16px; font-size: 13px; background: var(--accent-bg);
+    border: none; border-radius: 10px; color: var(--accent); cursor: pointer;
+  }
+  /* раскрываемая легенда */
+  .cat-item {
+    cursor: pointer; border-radius: 8px; padding: 5px 6px; margin: 0 -6px 2px;
+  }
+  .cat-item:active { background: var(--surface); }
+  .cat-arrow { font-size: 10px; color: var(--ink-4); margin-left: 4px; flex-shrink: 0; transition: transform .15s; }
+  .cat-expand {
+    background: var(--surface-3); border-radius: 8px; padding: 6px 10px;
+    margin: 0 0 6px 18px;
+  }
+  .tx-item {
+    font-size: 12px; color: var(--ink-3); padding: 5px 0;
+    border-bottom: 1px solid var(--surface); line-height: 1.5;
+  }
+  .tx-item:last-of-type { border-bottom: none; }
+  .tx-dest { color: var(--ink-4); }
+  .tx-desc { display: block; color: var(--ink-4); font-style: italic; font-size: 11px; margin-top: 1px; }
+  .tx-amt  { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .tx-amt.masked { color: var(--ink-4); letter-spacing: 2px; }
+  .tx-orig { color: var(--ink-4); font-variant-numeric: tabular-nums; font-size: 11px; }
+  .tx-orig.masked { letter-spacing: 2px; }
+  .tx-empty { font-size: 12px; color: var(--ink-4); text-align: center; padding: 8px 0; }
+  .show-more-btn {
+    display: block; width: 100%; margin-top: 6px; padding: 6px;
+    font-size: 12px; background: transparent; border: 1px solid var(--border);
+    border-radius: 8px; color: var(--ink-4); cursor: pointer; text-align: center;
+  }
+  .show-more-btn:active { color: var(--accent); border-color: var(--accent); }
+  /* операции */
+  .tx-search-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .tx-search-row .search-input { margin-bottom: 0; flex: 1; }
+  .search-input {
+    width: 100%; padding: 12px 14px; font-size: 14px; margin-bottom: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--ink-1);
+  }
+  .search-input::placeholder { color: var(--ink-4); }
+  /* фильтры операций (пункт N) */
+  .tx-filter-toggle {
+    flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; position: relative;
+    background: var(--surface); border: 1px solid var(--border); color: var(--ink-3);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .tx-filter-toggle.active { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+  .tx-filter-toggle .tx-filter-dot {
+    position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); display: none;
+  }
+  .tx-filter-toggle.has-filters .tx-filter-dot { display: block; }
+  .tx-filter-panel { background: var(--surface); border-radius: 14px; padding: 14px; margin-bottom: 12px; display: none; }
+  .tx-filter-panel.open { display: block; }
+  .tx-filter-panel .field-label { margin: 0 0 6px; }
+  .tx-filter-panel .field-label:not(:first-child) { margin-top: 12px; }
+  .tx-filter-panel select, .tx-filter-panel input {
+    width: 100%; padding: 10px 12px; font-size: 14px; background: var(--surface-3);
+    border: 1px solid var(--border); border-radius: 10px; color: var(--ink-1);
+  }
+  .tx-filter-row { display: flex; gap: 8px; }
+  .tx-filter-row select, .tx-filter-row input { min-width: 0; }
+  .tx-filter-clear {
+    width: 100%; padding: 9px; margin-top: 14px; font-size: 13px; background: transparent;
+    border: 1px solid var(--border); border-radius: 10px; color: var(--ink-4); cursor: pointer;
+  }
+  .tx-filter-clear:active { color: var(--negative); border-color: var(--negative); }
+  .tx-row {
+    background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+    cursor: pointer; touch-action: pan-y;
+  }
+  .tx-row:active { background: var(--press); }
+  .tx-row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .tx-row-place { font-size: 16px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* 2026-08-21: колонка вместо одиночного span — под суммой операции
+     появляется вторая, мелкая строка "≈X €" (только для операций не в EUR,
+     см. renderTxRow/fmtEurEquiv). Это прямая замена убранного переключателя
+     Исходная/Основная — конкретную нативную сумму видно у самой операции,
+     без отдельного режима на весь экран. */
+  .tx-row-amt-col { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+  .tx-row-amt  { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--negative); }
+  .tx-row-amt.income   { color: var(--positive); font-weight: 600; }
+  .tx-row-amt.transfer { color: var(--accent); font-weight: 600; }
+  /* Маскирование (пункт O-2) — должно перекрыть цвет income/transfer выше,
+     поэтому объявлено позже них (тот же вес классов — побеждает порядок). */
+  .tx-row-amt.masked { color: var(--ink-4); letter-spacing: 2px; }
+  .tx-row-eur  { display: none; font-size: 11px; color: var(--ink-4); margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .tx-row-eur.masked { letter-spacing: 2px; }
+  .tx-row-meta { font-size: 12px; color: var(--ink-4); margin-top: 3px; }
+  /* НАЙДЕНО 2026-08-21 (реальный баг, замечен Максом): раньше .tx-notes имела
+     margin: -2px 0 8px — тот же нижний отступ, что и между двумя ОБЫЧНЫМИ
+     строками списка (.tx-row margin-bottom: 8px). Визуально панель с
+     кнопками «Изменить»/«Удалить» ничем не отличалась от ещё одной карточки
+     операции — тем же скруглением со всех сторон, тем же отступом что
+     сверху, что снизу. При быстром тапе по следующей операции в списке палец
+     физически попадал по «Удалить» ЭТОЙ панели, а не по следующей строке —
+     чисто визуальная неоднозначность (не гонка состояний: список не
+     анимируется, сдвиг происходит мгновенно и синхронно с первым тапом).
+     Исправление ниже — сделать так, чтобы паре кнопок нельзя было ошибочно
+     принять за отдельный, независимый пункт списка: скруглить её снизу (не
+     сверху — верх «сросся» со строкой операции над ней) и увеличить нижний
+     отступ ЗАМЕТНО больше обычного межстрочного (24px против 8px), плюс
+     .tx-row.expanded (класс вешает toggleTxNotes) убирает нижнее скругление
+     у самой строки — вместе строка и панель читаются одной карточкой, а не
+     двумя. */
+  .tx-notes { background: var(--surface-3); border-radius: 4px 4px 12px 12px; padding: 9px 11px; margin: 0 0 24px; font-size: 12px; }
+  .tx-row.expanded { border-radius: 12px 12px 4px 4px; margin-bottom: 0; }
+  .tx-notes-desc { color: var(--ink-3); margin-bottom: 4px; }
+  .tx-notes-text { color: var(--ink-3); font-style: italic; }
+  .tx-notes-empty { color: var(--ink-4); text-align: center; }
+  /* 2026-08-24, прямая просьба Макса: маршрут перевода при развороте операции. */
+  .tx-notes-route { color: var(--ink-2); font-weight: 600; margin-bottom: 4px; }
+  .tx-empty-big { text-align: center; padding: 32px; color: var(--ink-4); font-size: 14px; }
+  /* бюджеты */
+  .budget-row { background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .budget-row-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 8px; }
+  .budget-name { font-size: 14px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .budget-amounts { font-size: 12px; color: var(--ink-4); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .budget-amounts.masked { letter-spacing: 2px; }
+  .budget-bar-bg { height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; }
+  .budget-bar-fill { height: 100%; border-radius: 4px; background: var(--accent); }
+  .budget-bar-fill.over { background: var(--negative); }
+  .budget-pct { font-size: 11px; color: var(--ink-4); margin-top: 4px; text-align: right; }
+  .budget-nolimit { font-size: 12px; color: var(--ink-4); }
+  .budget-chart { position: relative; margin-top: 10px; }
+  .burndown-svg { width: 100%; height: 64px; display: block; touch-action: pan-y; }
+  .burndown-pace { fill: none; stroke: var(--ink-4); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .burndown-fact { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .burndown-fact.over { stroke: var(--negative); }
+  .burndown-tip { fill: var(--accent); }
+  .burndown-fact.over ~ .burndown-tip { fill: var(--negative); }
+  .burndown-tooltip {
+    position: absolute; top: -2px; transform: translateX(-50%);
+    background: var(--surface-3); color: var(--ink-1); font-size: 11px;
+    padding: 3px 7px; border-radius: 8px; white-space: nowrap; pointer-events: none;
+  }
+  .burndown-note { font-size: 11px; color: var(--ink-4); margin-top: 4px; }
+  .budget-period { font-size: 11px; color: var(--ink-4); margin-top: 2px; }
+  /* копилки */
+  .piggy-row { background: var(--surface); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px;
+    cursor: pointer; touch-action: pan-y; }
+  .piggy-row:active { background: var(--press); }
+  .piggy-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 8px; }
+  .piggy-name { font-size: 16px; color: var(--ink-2); }
+  .piggy-amounts { font-size: 14px; color: var(--accent); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .piggy-amounts.masked { color: var(--ink-4); letter-spacing: 2px; }
+  .piggy-bar-bg { height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; }
+  .piggy-bar-fill { height: 100%; border-radius: 4px; background: var(--accent); }
+  .piggy-bar-fill.over { background: var(--positive); }
+  .piggy-pct, .piggy-done, .piggy-over { font-size: 11px; margin-top: 4px; text-align: right; }
+  .piggy-pct { color: var(--ink-4); }
+  .piggy-done { color: var(--accent); }
+  .piggy-over { color: var(--positive); font-weight: 600; }
+  .piggy-nogoal { font-size: 12px; color: var(--ink-4); margin-top: 4px; }
+  /* подписки */
+  .bill-row { background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .bill-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .bill-name { font-size: 14px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bill-amt { font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .bill-amt.masked { color: var(--ink-4); letter-spacing: 2px; }
+  .bill-meta { font-size: 11px; color: var(--ink-4); margin-top: 4px; }
+  /* расходы */
+  .periods { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .period {
+    padding: 8px 13px; font-size: 13px; background: var(--surface); border: none;
+    border-radius: 10px; color: var(--ink-4); cursor: pointer;
+  }
+  .period.active { background: var(--accent-bg); color: var(--accent); }
+  .chart-box { background: var(--surface); border-radius: 14px; padding: 16px; }
+  /* 2026-08-21: кнопка типа графика — внутри chart-box, к верхнему правому
+     углу, рядом с самим графиком, а не отдельной строкой над ним. Строка над
+     графиком, где раньше стоял переключатель Исходная/Основная, убрана целиком
+     вместе с самим переключателем (второе решение Макса в тот же день). */
+  .chart-header { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+  /* легенда */
+  .legend { margin-top: 14px; }
+  /* Ряд и сумма увеличены 2026-08-21 по замечанию Макса: строки были
+     слишком узкие (margin-bottom: 7px, без своего padding) — пальцем трудно
+     попасть именно в категорию (тап на раскрытие) или именно в сумму
+     (зажатие для маски), палец промахивается на соседний элемент. Padding
+     вместо margin — растягивает область, реагирующую на палец, а не только
+     видимый отступ между строками; .leg-amt — отдельный flex-item внутри
+     .leg-row (display:flex), поэтому padding у него законно увеличивает его
+     собственную зону нажатия, не задевая .leg-name. */
+  .leg-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .leg-name { flex: 1; font-size: 14px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 8px 0; }
+  .leg-amt  { font-size: 14px; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; padding: 8px 4px; }
+  .leg-amt.masked { color: var(--ink-4); letter-spacing: 2px; }
+  .leg-mixed { font-size: 11px; color: var(--ink-4); flex-shrink: 0; cursor: help; }
+  /* общие */
+  .updated { text-align: center; font-size: 12px; color: var(--ink-4); margin-top: 14px; }
+  .btn {
+    display: block; width: 100%; padding: 14px; margin-top: 12px;
+    background: var(--surface); border: none; border-radius: 14px; color: var(--accent);
+    font-size: 16px; cursor: pointer;
+  }
+  .icon-btn-row { display: flex; justify-content: flex-end; margin-top: 14px; }
+  .icon-btn {
+    width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+    background: var(--surface); border: none; border-radius: 12px; color: var(--accent); cursor: pointer;
+  }
+  .icon-btn:active { background: var(--press); }
+  .icon-btn svg { width: 19px; height: 19px; }
+  .icon-btn.on { color: var(--ink-1); background: var(--accent-bg); }
+  .icon-btn-sm { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; }
+  .icon-btn-sm svg { width: 16px; height: 16px; }
+  /* 2026-08-23, по прямой просьбе Макса: имя пользователя рядом с ⚙ вместо
+     надписи "Профиль" в настройках — тот же приглушённый стиль, что у
+     остальных вспомогательных подписей шапки, не самостоятельный акцент. */
+  .header-user { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+  .loading { text-align: center; padding: 40px; color: var(--ink-4); font-size: 15px; }
+  .error   { background: var(--surface-3); border-radius: 14px; padding: 18px; color: var(--negative); text-align: center; font-size: 14px; }
+  .error::before { content: "A0  "; }
+  /* ── Быстрый ввод расхода ─────────────────────────────────────────── */
+  .fab {
+    position: fixed; right: 18px; bottom: 84px; width: 56px; height: 56px;
+    border-radius: 50%; background: var(--accent); color: var(--bg); border: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4); cursor: pointer; z-index: 40;
+  }
+  .fab svg { width: 26px; height: 26px; }
+  .fab:active { background: var(--accent-press); }
+  .fab-left {
+    position: fixed; left: 18px; bottom: 84px; width: 56px; height: 56px;
+    border-radius: 50%; background: var(--accent-bg); color: var(--accent); border: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4); cursor: pointer; z-index: 40;
+  }
+  .fab-left svg { width: 24px; height: 24px; }
+  .fab-left.on { color: var(--ink-1); }
+  .fab-left:active { background: var(--accent-bg); }
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.6);
+    display: flex; align-items: flex-end; justify-content: center; z-index: 50;
+  }
+  /* 2026-08-24, жалоба Макса «окна выскакивают сразу, а не плавно».
+     Причина была не в отсутствии анимации, а в том, что анимировать было
+     нечего: `display` не интерполируется браузером в принципе, поэтому
+     `display:none` → `display:flex` не может быть плавным ни при каких
+     настройках. Прячем видимостью, а не раскладкой.
+
+     JS при этом НЕ меняется ни на строку: он и раньше только переключал
+     класс `.hidden`, а `anyModalOpen()` проверяет именно класс, а не
+     вычисленный стиль — иначе смена механизма молча сломала бы блокировку
+     свайпа при открытой модалке.
+
+     `visibility: hidden` (а не только opacity) обязателен: без него скрытая
+     модалка ловила бы касания и её поля оставались бы в обходе по Tab.
+     Задержка `visibility 0s linear .18s` держит элемент видимым, пока
+     доигрывает затухание, иначе он исчезал бы мгновенно как раньше. */
+  .modal-overlay { opacity: 1; transition: opacity .18s ease; }
+  .modal-overlay.hidden {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .18s ease, visibility 0s linear .18s;
+  }
+  .modal-sheet { transition: transform .22s cubic-bezier(.2,.9,.25,1); }
+  .modal-overlay.hidden .modal-sheet { transform: translateY(18px); }
+  .modal-sheet {
+    width: 100%; max-width: 420px; background: var(--surface-2); border-radius: 20px 20px 0 0;
+    padding: 20px 20px 28px; max-height: 85vh; overflow-y: auto;
+  }
+  .modal-title { font-size: 17px; color: var(--ink-1); margin-bottom: 16px; text-align: center; }
+  .field-label { font-size: 13px; color: var(--ink-3); margin: 12px 0 6px; }
+  .modal-sheet input, .modal-sheet select {
+    width: 100%; padding: 13px; font-size: 16px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; color: var(--ink-1);
+  }
+  .modal-sheet .pin-input {
+    text-align: center; letter-spacing: 8px; -webkit-text-security: disc;
+  }
+  .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .modal-actions .btn { margin-top: 0; }
+  .btn-cancel { background: var(--surface); color: var(--ink-3); }
+  .btn-save   { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+  .modal-err  { color: var(--negative); font-size: 13px; text-align: center; min-height: 16px; margin-top: 10px; }
+  .modal-err:not(:empty)::before { content: "A0  "; }
+  .modal-ok   { color: var(--accent); font-size: 13px; text-align: center; min-height: 16px; margin-top: 10px; }
+  .field-btn {
+    width: 100%; text-align: left; padding: 14px 16px; margin-top: 8px;
+    background: var(--surface); border: none; border-radius: 12px; color: var(--ink-2);
+    font-size: 15px; cursor: pointer;
+  }
+  .field-btn:active { background: var(--press); }
+  .field-btn .field-btn-cur { float: right; color: var(--ink-4); font-size: 13px; }
+  /* K-3, 2026-08-23: строка сверки Revolut — чекбокс + тело строки (те же
+     .tx-row-top/.tx-row-place/.tx-row-amt/.tx-row-meta, что в «Операциях»,
+     просто внутри своего flex-контейнера, а не .tx-row — эта строка не
+     кликабельна целиком, отмечает только сам чекбокс).
+
+     Жалоба Макса 2026-08-23, ПОСЛЕ фикса скролла модалки: список внутри
+     "раздут", видно только огрызки описаний. Две настоящие причины, обе
+     живут в этих строках CSS с самого начала K-3, скролл тут ни при чём:
+
+     1. `.revolut-row-check` — ОБЫЧНЫЙ класс, а не ID-скоуп, специфичность
+        (0,1,0). Чекбокс лежит внутри `#revolut-modal .modal-sheet`, а там
+        уже есть общее на все модалки правило `.modal-sheet input` —
+        специфичность (0,1,1), выше на один уровень (класс+тег против
+        одного класса). Оно и побеждает: `width: 100%; padding: 13px;
+        background; border; border-radius: 12px` — это стили для полей
+        ВВОДА текста (PIN, сумма), применённые к чекбоксу целиком
+        случайно, потому что тот тоже `<input>`. На экране это выглядит
+        ровно как на скриншоте — большой скруглённый прямоугольник вместо
+        маленькой галочки, вместо 20×20 занимающий добрую половину строки.
+        Фикс — ID-скоуп в самом селекторе (`#revolut-modal ...`), это уже
+        по специфичности (1,1,0) однозначно выше (0,1,1) независимо от
+        порядка правил в файле, плюс явный сброс padding/background/
+        border/border-radius, а не только width/height, — иначе внешний
+        вид всё равно бы протёк, просто не по ширине.
+
+     2. `.revolut-review-row .tx-row-top { flex: 1 }` — МЁРТВОЕ правило.
+        `flex` управляет только ПРЯМЫМИ детьми flex-контейнера, а
+        `.tx-row-top` — не прямой ребёнок `.revolut-review-row`, он внук
+        (через `body`, обычный `<div>` без класса и без единого стиля).
+        `flex: 1` здесь никогда не применялось. У самого `body`
+        flex-grow по умолчанию 0 — контенту просто некуда было
+        растягиваться, а .tx-row-place внутри (`white-space: nowrap`)
+        вместо переноса требовал места по всей длине текста, отсюда и
+        обрезка до пары букв. Правило перенесено на сам `body` (теперь
+        `.revolut-review-body`, задан явно в JS), это и есть настоящий
+        прямой ребёнок. */
+  .revolut-review-row {
+    background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .revolut-review-body { flex: 1 1 auto; min-width: 0; }
+  #revolut-modal .revolut-row-check {
+    width: 20px; height: 20px; margin-top: 3px; padding: 0;
+    background: none; border: none; border-radius: 0;
+    flex-shrink: 0; accent-color: var(--accent);
+  }
+  /* Жалоба Макса 2026-08-23 после первой живой проверки K-3: "окно
+     проверки не помещается". Обычный .modal-sheet (max-height: 85vh,
+     overflow-y: auto НА ВСЁМ листе целиком) годится, пока внутри пара
+     полей — так и было во всех модалках ДО этой. Экран просмотра сверки —
+     первое место, где содержимое НЕПРЕДСКАЗУЕМО длинное (выписка за месяц
+     легко даёт десятки строк): в общем скролле это утаскивает заголовок,
+     сводку ("N внести, M на решение") и сами кнопки «Добавить»/«Отклонить»
+     вниз вместе со списком — чтобы вообще увидеть, что происходит, и
+     нажать кнопку, нужно долистать через весь список. Только у #revolut-
+     modal (точечно, не трогая остальные десять модалок с этим же общим
+     классом) лист превращён в flex-колонку: заголовок и кнопки/статус
+     закреплены (flex-shrink: 0), скроллится только содержимое конкретного
+     шага. min-height: 0 обязателен — без него flex-контейнер не сжимается
+     меньше содержимого и overflow-y внутри просто не срабатывает. */
+  #revolut-modal .modal-sheet {
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  #revolut-modal .modal-title,
+  #revolut-modal .modal-actions,
+  #revolut-modal .modal-err,
+  #revolut-modal .modal-ok { flex-shrink: 0; }
+  #revolut-modal .revolut-modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  /* Раздел помощи (W, 2026-08-23) — один общий экран на всё приложение,
+     разбитый на секции по вкладкам (та же логика, что и содержимое
+     .modal-sheet: просто длинный скроллящийся список, ничего нового). */
+  .help-section { margin-top: 20px; }
+  .help-section:first-of-type { margin-top: 0; }
+  .help-heading { font-size: 15px; font-weight: 600; color: var(--ink-1); margin-bottom: 6px; }
+  .help-text { font-size: 14px; color: var(--ink-2); line-height: 1.5; margin: 0 0 6px; }
+  .help-text:last-child { margin-bottom: 0; }
+  .tx-edit-btn {
+    display: block; width: 100%; margin-top: 10px; padding: 10px;
+    background: var(--accent-bg); border: none; border-radius: 10px; color: var(--accent);
+    font-size: 14px; cursor: pointer;
+  }
+  .tx-edit-btn:active { background: var(--accent-bg); }
+  .tx-delete-btn { color: var(--negative); }
+  .btn-danger { background: var(--surface-3); color: var(--negative); font-weight: 600; }
+  .btn:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
+  /* ── Анимации нажатия и переходов между вкладками ─────────────────── */
+  .fab, .fab-left, .tab, .btn, .icon-btn, .field-btn, .period, .mode-toggle,
+  .tx-edit-btn, .flow-cell {
+    transition: transform .12s ease, background .15s ease, color .15s ease;
+  }
+  .fab:active, .fab-left:active, .tab:active, .btn:active, .icon-btn:active,
+  .field-btn:active, .period:active, .mode-toggle:active,
+  .tx-edit-btn:active, .flow-cell:active {
+    transform: scale(0.94);
+  }
+  #panel-accounts, #panel-spending, #panel-tx, #panel-summary, #panel-budgets,
+  #panel-piggy, #panel-bills, #panel-attention, #panel-account-group {
+    animation: panelIn .18s ease;
+  }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  /* Направленный въезд при свайпе/переключении между вкладками верхнего
+     уровня (см. switchTab) — переопределяется через el.style.animation
+     инлайном, поэтому побеждает правило выше без !important. */
+  @keyframes panelInRight {
+    from { opacity: 0; transform: translateX(28px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes panelInLeft {
+    from { opacity: 0; transform: translateX(-28px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── Свайп с откликом на палец (2026-08-24) ────────────────────────────
+     Жалоба Макса: «свайпы с задержкой». Задержки в коде не было — не было
+     ОТКЛИКА: переключение происходило на `pointerup` при пороге 70 px, то
+     есть палец ехал через полэкрана, а на экране не двигалось ничего.
+     Это прямое следствие решения от 2026-08-20 «drag-follow сознательно не
+     делаем»; 2026-08-24 Макс его пересмотрел.
+
+     Текущая панель едет трансформом (остаётся в потоке — высота страницы
+     не скачет), соседняя показывается превью через `position: fixed` по
+     замеру видимой части текущей: fixed, а не absolute, чтобы превью было
+     видно независимо от того, насколько страница прокручена. */
+  .panel-incoming {
+    position: fixed;
+    z-index: 1;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .panel-swiping { will-change: transform; }
+
+  /* ── Общая плавность ───────────────────────────────────────────────────
+     До 2026-08-24 на 674 строки CSS приходилось ровно два `transition`.
+     Здесь — только свойства, которые компонуются на GPU (opacity/transform)
+     и только на элементах, которые НЕ перерисовываются через innerHTML на
+     каждом обновлении: анимировать пересоздаваемые строки списка нельзя,
+     они мигали бы при каждом refresh. */
+  .tab { transition: color .15s ease, background .15s ease; }
+  .badge { transition: transform .18s cubic-bezier(.2,.9,.25,1), opacity .18s ease; }
+  .fab, .fab-left { transition: transform .12s ease, background .15s ease; }
+  .icon-btn, .field-btn, .period, .mode-toggle { transition: background .15s ease, color .15s ease; }
+  .tx-notes, .filters-panel { transition: opacity .16s ease; }
+
+  /* Уважать системную настройку «уменьшить движение»: анимации гасим,
+     переходы состояний оставляем мгновенными, ничего не ломая. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+  }

@@ -1,0 +1,13 @@
+# Зависимости для CI (.github/workflows/python-app.yml). На Pi и на Маке
+# ставится не отсюда — там venv бота (~/finance-bot/venv), см.
+# balance-viewer/README.md и telegram-bot/README.md; этот файл нужен, чтобы
+# GitHub Actions вообще смог импортировать balance_viewer.py: без requests и
+# python-dotenv сбор тестов падает на import, до самих тестов не доходя.
+#
+# Тесты сети не требуют — Firefly в них замокан, HTTP-тесты поднимают
+# локальный сервер на 127.0.0.1.
+# Версии закреплены так же, как в telegram-bot/requirements.txt —
+# иначе CI однажды позеленеет или покраснеет не из-за нашего коммита.
+requests==2.32.3
+python-dotenv==1.0.1
+python-telegram-bot[job-queue]==21.6

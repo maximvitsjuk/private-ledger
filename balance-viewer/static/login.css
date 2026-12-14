@@ -1,0 +1,147 @@
+
+  :root {
+    /* mono / dark — тема по умолчанию (решено 2026-08-20, viewer-decisions.md) */
+    --bg: #111111;
+    --surface: #202020;
+    --surface-2: #191919;
+    --surface-3: #171717;
+    --bar: #161616;
+    --press: #292929;
+    --border: #303030;
+    --ink-1: #e0e0e0;
+    --ink-2: #cccccc;
+    --ink-3: #999999;
+    --ink-4: #898989;
+    --accent: #b2b2b2;
+    --accent-press: #9e9e9e;
+    --accent-bg: #282828;
+    --positive: #e0e0e0;
+    --negative: #e0e0e0;
+  }
+  /* 9 остальных комбинаций тема×режим (mono/dark — в :root выше, это дефолт).
+     Значения посчитаны в OKLCH и проверены на контраст — см. viewer-themes-plan.md. */
+  html[data-theme="rose"][data-mode="dark"] {
+    --bg: #180d12; --surface: #281c21; --surface-2: #21161a; --surface-3: #1f1418;
+    --bar: #1e1317; --press: #31252a; --border: #392c31;
+    --ink-1: #e6dee0; --ink-2: #d2cacc; --ink-3: #9f9799; --ink-4: #8e8789;
+    --accent: #ea94b6; --accent-press: #d481a2; --accent-bg: #352229;
+    --positive: #6ec991; --negative: #ff8981;
+  }
+  html[data-theme="rose"][data-mode="light"] {
+    --bg: #fbf5f7; --surface: #fffcfe; --surface-2: #fffafc; --surface-3: #f4eef0;
+    --bar: #f9f3f5; --press: #ece6e8; --border: #d8d2d4;
+    --ink-1: #2a2829; --ink-2: #494748; --ink-3: #656263; --ink-4: #757273;
+    --accent: #8c4061; --accent-press: #792f50; --accent-bg: #ede3e6;
+    --positive: #00713e; --negative: #a83634;
+  }
+  html[data-theme="gold"][data-mode="dark"] {
+    --bg: #151108; --surface: #242016; --surface-2: #1d1910; --surface-3: #1b170e;
+    --bar: #1a160d; --press: #2d291f; --border: #343026;
+    --ink-1: #e3e0da; --ink-2: #cfccc6; --ink-3: #9c9993; --ink-4: #8c8983;
+    --accent: #d8ab43; --accent-press: #c3972a; --accent-bg: #2f2717;
+    --positive: #6ec991; --negative: #ff8981;
+  }
+  html[data-theme="gold"][data-mode="light"] {
+    --bg: #f9f6f2; --surface: #fffdf9; --surface-2: #fefbf7; --surface-3: #f2f0eb;
+    --bar: #f6f4f0; --press: #eae8e3; --border: #d6d4d0;
+    --ink-1: #2a2927; --ink-2: #484746; --ink-3: #646361; --ink-4: #747371;
+    --accent: #7f5500; --accent-press: #6d4400; --accent-bg: #e9e6df;
+    --positive: #00713e; --negative: #a83634;
+  }
+  html[data-theme="sea"][data-mode="dark"] {
+    --bg: #061318; --surface: #152328; --surface-2: #0e1c21; --surface-3: #0c1a1f;
+    --bar: #0b191e; --press: #1d2c31; --border: #243339;
+    --ink-1: #d9e2e6; --ink-2: #c5ced2; --ink-3: #929b9e; --ink-4: #828b8e;
+    --accent: #59c1e7; --accent-press: #42acd2; --accent-bg: #132c35;
+    --positive: #6ec991; --negative: #ff8981;
+  }
+  html[data-theme="sea"][data-mode="light"] {
+    --bg: #f2f8fb; --surface: #f8ffff; --surface-2: #f7fdff; --surface-3: #ebf1f4;
+    --bar: #eff6f8; --press: #e3e9ec; --border: #cfd5d8;
+    --ink-1: #27292a; --ink-2: #464849; --ink-3: #616465; --ink-4: #717375;
+    --accent: #00698c; --accent-press: #00587a; --accent-bg: #dee8ec;
+    --positive: #00713e; --negative: #a83634;
+  }
+  html[data-theme="forest"][data-mode="dark"] {
+    --bg: #0b140c; --surface: #19231b; --surface-2: #131c15; --surface-3: #111a13;
+    --bar: #101912; --press: #222c24; --border: #29332b;
+    --ink-1: #dce2dd; --ink-2: #c8cec9; --ink-3: #959b96; --ink-4: #858b86;
+    --accent: #77c889; --accent-press: #63b376; --accent-bg: #1d2d20;
+    --positive: #6ec991; --negative: #ff8981;
+  }
+  html[data-theme="forest"][data-mode="light"] {
+    --bg: #f4f8f4; --surface: #fafffb; --surface-2: #f9fdf9; --surface-3: #edf1ee;
+    --bar: #f1f6f2; --press: #e5e9e5; --border: #d1d5d2;
+    --ink-1: #282928; --ink-2: #464847; --ink-3: #626462; --ink-4: #727472;
+    --accent: #197037; --accent-press: #005e26; --accent-bg: #e1e8e2;
+    --positive: #00713e; --negative: #a83634;
+  }
+  html[data-theme="mono"][data-mode="light"] {
+    --bg: #f7f7f7; --surface: #fdfdfd; --surface-2: #fcfcfc; --surface-3: #f0f0f0;
+    --bar: #f4f4f4; --press: #e8e8e8; --border: #d4d4d4;
+    --ink-1: #292929; --ink-2: #484848; --ink-3: #636363; --ink-4: #737373;
+    --accent: #5d5d5d; --accent-press: #4d4d4d; --accent-bg: #e6e6e6;
+    --positive: #292929; --negative: #292929;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--ink-1);
+    min-height: 100vh; display: flex; align-items: flex-start; justify-content: center;
+    padding: 80px 24px 24px;
+  }
+  .box { width: 100%; max-width: 320px; text-align: center; }
+  h1 { font-size: 22px; color: var(--ink-1); margin-bottom: 24px; }
+  /* U, 2026-08-23: экран сначала спрашивает "кто ты" — ряд из кнопок-имён
+     (сколько бы их ни было в viewer-users.json), потом уже PIN. */
+  .user-picker { display: flex; gap: 10px; margin-bottom: 14px; }
+  .user-btn {
+    flex: 1; width: auto; padding: 14px; font-size: 16px;
+    background: var(--surface); color: var(--ink-1); border: 1px solid var(--border);
+    border-radius: 14px; cursor: pointer;
+  }
+  .user-btn.active { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+  input {
+    width: 100%; padding: 16px; font-size: 22px; text-align: center; letter-spacing: 8px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: var(--ink-1);
+    margin-bottom: 14px; -webkit-text-security: disc;
+  }
+  button {
+    width: 100%; padding: 15px; font-size: 16px; background: var(--accent-bg); color: var(--accent);
+    border: none; border-radius: 14px; cursor: pointer;
+  }
+  .err { color: var(--negative); font-size: 14px; margin-bottom: 14px; min-height: 18px; }
+  .err:not(:empty)::before { content: "A0  "; }
+  /* X, 2026-08-23, по прямой просьбе Макса: кнопка на экране входа — "быстро
+     добавить трату без того чтобы заходить куда-то". Отдельная от формы
+     логина (не внутри <form>, чтобы Enter в её полях не пытался сабмитить
+     PIN) — простая оверлей-панель тем же приёмом, что модалки в APP_HTML,
+     но без общих для них CSS-классов (эта страница их не подключает,
+     легче продублировать три правила, чем тянуть сюда чужой стиль). */
+  .qe-divider { font-size: 12px; color: var(--ink-4); margin: 18px 0 10px; }
+  .qe-open-btn { background: var(--surface); color: var(--ink-2); border: 1px solid var(--border); }
+  .qe-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.6);
+    display: flex; align-items: center; justify-content: center; z-index: 50; padding: 24px;
+  }
+  .qe-overlay.hidden { display: none; }
+  .qe-sheet { width: 100%; max-width: 320px; background: var(--surface-2); border-radius: 20px; padding: 20px; text-align: center; }
+  .qe-title { font-size: 17px; margin-bottom: 16px; }
+  .qe-sheet select {
+    width: 100%; padding: 13px; font-size: 16px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; color: var(--ink-1); margin-bottom: 14px;
+  }
+  /* Сумма — тоже <input>, но НЕ PIN: обычный текст слева, без letter-spacing
+     и без -webkit-text-security — правило .qe-input специальнее общего
+     `input{}` выше (класс против тега), переопределяет как раз эти четыре
+     PIN-специфичных свойства, остальное (фон/рамка/отступы) наследуется как
+     есть. */
+  .qe-input { text-align: left; letter-spacing: normal; font-size: 16px; -webkit-text-security: none; }
+  .qe-actions { display: flex; gap: 10px; }
+  .qe-actions button { margin-top: 0; }
+  .qe-cancel { background: var(--surface); color: var(--ink-3); }
+  .qe-ok { color: var(--accent); font-size: 14px; min-height: 18px; margin-top: 10px; }
+
+/* Переключатель языка EN · RU над заголовком. */
+.lang-switch { text-align: right; font-size: 13px; margin-bottom: 8px; color: var(--ink-4, #888); }
+.lang-switch a { color: inherit; text-decoration: none; padding: 2px 4px; }

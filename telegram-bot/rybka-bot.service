@@ -1,0 +1,17 @@
+[Unit]
+Description=ExampleFinanceBot — Telegram expense bot for Firefly III
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/finance-bot
+ExecStart=/home/pi/finance-bot/venv/bin/python bot.py
+# Restart=always (не on-failure): ночной self-SIGTERM в 00:00 — это «чистый» выход,
+# и только always поднимет бота после него. См. nightly_restart в bot.py.
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

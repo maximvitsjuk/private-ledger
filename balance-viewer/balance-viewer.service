@@ -1,0 +1,14 @@
+[Unit]
+Description=Firefly III Balance Viewer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+ExecStart=/home/pi/finance-bot/venv/bin/python /home/pi/balance-viewer/balance_viewer.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

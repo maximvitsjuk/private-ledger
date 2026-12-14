@@ -1,0 +1,7 @@
+[Unit]
+Description=Firefly III USB Backup
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/firefly-backup.sh
